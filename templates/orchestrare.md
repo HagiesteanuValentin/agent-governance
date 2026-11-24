@@ -42,15 +42,19 @@ session only.
    launch ONE `orchestrator` Agent in background. Prompt ≤10 lines: plan path, brief paths,
    run-log path (`docs/dossier/run-<slug>.md`), order/parallelism declared at plan,
    prohibitions (commit/push/seed/real services).
-3. After launching: zero text until the notification. A `PING brief N: …` message → answer
-   with at most one line, zero tool calls, zero decisions. Something looks wrong → note it
-   and wait for the hand-back or the end; TaskStop only if the orchestrator visibly breaks
-   the delivery (wrong file, out of scope).
+3. After launching: zero text until the notification. ONE live timer per session (main's
+   cache expires at 1 h and an agent can't keep it warm): in the same message as launching a
+   background agent you wait on (orchestrator, design-lead*, refiner*), or resuming one by
+   SendMessage, if no timer runs → Bash `run_in_background: true`, `description: KEEPALIVE`,
+   `sleep 3000; echo KEEPALIVE`. At KEEPALIVE: ANY awaited agent still working → one call
+   restarting the timer + ≤1 line, zero decisions; none → one line, no re-arm. Reading the
+   final SUMMARY → TaskStop the leftover timer. Something looks wrong → note it and wait;
+   TaskStop the orchestrator only if it visibly breaks the delivery (wrong file, out of scope).
 4. At the notification: read the run-log SUMMARY once (Read, limit 150; the ANNEX only for
    flagged reports, with offset) + `git diff --stat` → verdict (see Audit).
 5. HAND-BACK → answer by SendMessage to the SAME orchestrator, ≤3 per task; past that →
-   AskUserQuestion. You see a deviation → SendMessage the orchestrator; workers die at hand-back.
-   Its children are dead after a hand-back: a re-send there means a new agent (~5k). A brief
+   AskUserQuestion. You see a deviation → SendMessage the orchestrator; workers die at hand-back,
+   so a re-send there means a new agent (~5k). A brief
    that appears AFTER launch = a new orchestrator; SendMessage is only for hand-back on the
    same brief (doesn't contradict the "ONE orchestrator" rule at point 2).
 6. OK → commit (below). You don't summarize the reports for me.

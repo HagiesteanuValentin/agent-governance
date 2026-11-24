@@ -144,7 +144,8 @@ your head. The flow, in order:
    path + the item numbers (the implementer reads its own acceptance criteria from the plan;
    you do not copy them in, you do not read the plan) + the verification (build, screenshots
    at each breakpoint in the downscaled variant, compared by IT against the acceptance).
-   PARALLEL briefs (max 3) are allowed when the files are disjoint (e.g. assets/images vs
+   Brief cap: 3 for a section/component; 6 when the target is a whole page or the whole site
+   (the design-lead-expert route). PARALLEL briefs (up to the brief cap) are allowed when the files are disjoint (e.g. assets/images vs
    CSS, shared tokens/config included), none depends on another's result, at most one runs a
    build/browser (or each has its own port and `--out`); the build is done by the last brief
    or by the `orchestrator`. Declared at plan time, with the file list per brief. A worktree
@@ -159,7 +160,7 @@ your head. The flow, in order:
    with the CPU throttled 4× (Playwright CDP `Emulation.setCPUThrottlingRate`), before/after;
    default threshold: paint under 100ms (the operator can change it at plan time).
    The `orchestrator` audits each brief. You read the run-log SUMMARY + `git diff --stat`,
-   verdict as in orchestrare.md «Audit»; PING → one line; HAND-BACK → `SendMessage` to the
+   verdict as in orchestrare.md «Audit»; HAND-BACK → `SendMessage` to the
    same `orchestrator` (≤3). An item delivered and audited →
    mark it in the plan `✔ <date>`.
 6. Live verification (the operator). After the last brief, tell them, per element and in the
@@ -174,6 +175,6 @@ your head. The flow, in order:
 
 Ceilings per /polish: 1 design lead (`design-lead` or `design-lead-expert`); the long route
 = explorer + `orchestrator` (brief 0) + the chosen lead (the expert in two phases, one launch, at most 3
-`SendMessage`), not counted in the 3 implementation briefs; ≤2 agents in parallel on the long
-route; ≤2 explorers total; ≤3 implementation briefs without a new OK from the operator. Final
+`SendMessage`), not counted in the implementation briefs; ≤2 agents in parallel on the long
+route; ≤2 explorers total; implementation briefs up to the brief cap (step 5) without a new OK from the operator. Final
 report as usual.

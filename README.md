@@ -8,7 +8,7 @@ Current version: **v1.14** (2026-09-28) — Fable plans and gives the verdict, a
 `orchestrator` agent (Opus 5.5, medium) executes the briefs and launches
 implementer/auditor sub-agents; `/polish` and `/refine` now hand off their briefs to it.
 Intermediate versions (v1.8.1 analyzer fix, v1.8.2 effort gate, v1.10 model defaults, v1.11
-orchestrator, v1.12 analyzer false flags + PING ≥40 min, v1.13 user /effort adopted as
+orchestrator, v1.12 analyzer false flags + orchestrator keep-alive (replaced by main's KEEPALIVE timer in v1.21), v1.13 user /effort adopted as
 target, explorers on web, bolder /polish, v1.14 scripter debugs on a slice) are tracked in `tools/versions.json`
 and the CHANGELOG, if present.
 v1.8.1 (2026-09-09) changes nothing in the governance itself: only the analyzer (`tools/session_metrics.py`) was fixed so it stops reporting waste that wasn't there (false `big_tool_result_main` on image reads, false `batchable_bash` on non-mutating chains).
@@ -399,10 +399,9 @@ After ExitPlanMode, execution moves to a background `orchestrator` agent (Opus 5
 that launches implementer/auditor agents per brief instead of Fable doing it turn by turn.
 Fable keeps plan mode, advisor, and the final verdict + commit, read from the orchestrator's
 run-log summary. Hand-back is strict: the orchestrator stops on any unresolved logic
-deviation, a second failed check, or a hit cap, rather than deciding alone. A `SendMessage`
-PING fires only when ≥40 min have passed since the last exchange with main (main sits on a
-1h TTL; a PING costs main a turn with ~150k cache_read, ~$1.35 across 9 PINGs on the aerom
-24.09 session). See `docs/RECIPES.md` "Task with orchestrator (v1.11)" and `docs/DECIZII.md`
+deviation, a second failed check, or a hit cap, rather than deciding alone. Main keeps its own
+1h cache warm with one background KEEPALIVE timer (`sleep 3000`), re-armed only while an
+awaited agent still works (DECIZII «v1.21»). See `docs/RECIPES.md` "Task with orchestrator (v1.11)" and `docs/DECIZII.md`
 "v1.12".
 
 ## Measured results

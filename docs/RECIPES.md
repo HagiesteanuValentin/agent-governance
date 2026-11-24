@@ -205,16 +205,14 @@ Hand-back is STRICT — the orchestrator stops (report + run-log) on: logic devi
 1 `SendMessage` · an "unclear/risky" item touching logic · a verifier failing a 2nd time ·
 ambiguous brief / missing file / plan contradicted by code · any cap (3 runs/brief, 6 live
 agents, 150k own context) · any question for the user.
-After each brief's audit verdict, the orchestrator sends `main` a `SendMessage` PING
-(≤3 lines: `PING brief N: <verdict> · <next step> · <time>`) only when ≥40 min have passed
-since the last exchange with main, to keep Fable's cache warm between turns — no
-autonomous-mode trigger words in it.
+Fable keeps its own 1h cache warm with one background KEEPALIVE timer (`sleep 3000`),
+started with the launch and re-armed only while an awaited agent still works (DECIZII «v1.21»).
 Fable, on notification: reads the run-log SUMMARY (`Read` with `limit 150`, once; the annex
 only for flagged reports, with `offset`) plus `git diff --stat`, then verdicts OK (commit
 itself) or HAND-BACK (`SendMessage` to the same orchestrator, ≤3 per task). Fable never
 launches implementer*/scripter*/auditor* directly during this flow and does not edit code.
 When JS/TS/astro logic changed, Fable launches a final `auditor-complex` on the whole diff.
-On a PING, Fable answers with at most one line, zero tool calls, zero decisions.
+On KEEPALIVE, Fable re-arms the timer with at most one line of text, zero decisions.
 
 ## Sync offline_telemetry_script
 Manual; the public export script does not cover it:

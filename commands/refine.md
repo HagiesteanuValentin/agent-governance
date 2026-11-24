@@ -109,8 +109,8 @@ your head. The flow, in order:
    /polish step 5: you WRITE `<scratchpad>/brief-N.md` from the approved items (the item
    numbers + the plan path + the script as the verifier, the "after" numbers) and launch ONE
    new `orchestrator` with the plan `docs/refine/<slug>.md`, the briefs, the run-log, the
-   declared parallelism (max 3), the prohibitions; you never launch the worker. Audit, PING,
-   HAND-BACK as in /polish step 5. The implementer reads its own acceptance criteria from the
+   declared parallelism (max 3 with `refiner`, 6 with `refiner-complex`), the prohibitions;
+   you never launch the worker. Audit, HAND-BACK as in /polish step 5. The implementer reads its own acceptance criteria from the
    plan; you do not copy them in and you do not read the plan again. The refiner dies after
    the review; it is not relaunched.
 

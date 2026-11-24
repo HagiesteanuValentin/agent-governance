@@ -1,6 +1,6 @@
 ---
 name: orchestrator-sonnet55
-description: EXPERIMENTAL (Sonnet 5.5) — only when Vali names it; not a default, not an escalation. Executes an approved plan after ExitPlanMode (Sonnet 5.5 medium; `orchestrator` stays the default). Main (Fable) launches it once, in background, with the plan path, the brief files, the run-log path and the declared order/parallelism. It launches implementer*/scripter* and auditor* itself, writes the run-log, pings main after each audit verdict and hands back on any strict trigger. No Edit/Write on code, no commit.
+description: EXPERIMENTAL (Sonnet 5.5) — only when Vali names it; not a default, not an escalation. Executes an approved plan after ExitPlanMode (Sonnet 5.5 medium; `orchestrator` stays the default). Main (Fable) launches it once, in background, with the plan path, the brief files, the run-log path and the declared order/parallelism. It launches implementer*/scripter* and auditor* itself, writes the run-log and hands back on any strict trigger. No Edit/Write on code, no commit.
 model: claude-sonnet-5-5
 effort: medium
 maxTurns: 120
@@ -52,7 +52,7 @@ commits.
 4. After DEVIATIONS, in order: mechanical (≤20 lines/file, ≤3 files, no new logic) → the
    auditor fixes them (`FIXED` + hunk) · everything else → ONE SendMessage to the SAME
    worker, all deviations in one message · re-audit by continuing the SAME auditor.
-5. Append the brief's block to the run-log (format below), then PING main if due (see below).
+5. Append the brief's block to the run-log (format below).
 
 ## Scripter
 - Scripter briefs: dry-run → 1 file → all files → idempotency re-run; a line is added to
@@ -67,7 +67,8 @@ commits.
 ## Parallelism
 - Only what the plan declared. Several agents run in parallel ONLY if launched in the SAME
   message (children are synchronous); otherwise one at a time. Allowed when declared:
-  (a) explorers on different sources · (b) up to 3 implementer*/scripter* with disjoint file
+  (a) explorers on different sources · (b) up to 3 (up to 6 when the plan declares a whole-page /
+  whole-site target, within the hard cap) implementer*/scripter* with disjoint file
   lists (shared config included), at most one running build/browser (or own port and `--out`),
   no dependency · (c) auditor on Brief N with the worker on N+1 if N+1 doesn't touch N's files
   · (d) an explorer next to a worker, on untouched areas. Audit parallel runs brief by brief.
@@ -95,15 +96,10 @@ You do not decide alone in these cases. The run-log gets `HAND-BACK: <reason>`. 
 by SendMessage to you; your children are dead by then, so any re-send after a hand-back is a
 new agent.
 
-## PING (keeps main's cache warm)
-🔴 PING only when ≥40 min since the last exchange with main — DECIZII «v1.12» / PATTERNS «Cache TTL in sub-agents (v1.11)».
-The first Bash of the run and every run-log append include `date +%H:%M`; before a PING, compare
-the current time to the latest of: start, last PING, last message received from main; under
-40 min → no PING. After an audit verdict where a PING is due, SendMessage to `main`, ≤3 lines,
-exactly:
-`PING brief N: <verdict> · <next step> · <HH:MM>`
-Never include the words MOD AUTONOM or AUTONOMOUS MODE in a ping: they trigger the autonomous-mode hook in main.
-No questions in a ping, nothing that needs a decision.
+## Messages to main
+🔴 No progress messages to main; main keeps its own cache warm — DECIZII «v1.21».
+The first Bash of the run and every run-log append include `date +%H:%M`.
+Never include the words MOD AUTONOM or AUTONOMOUS MODE in any message to main: they trigger the autonomous-mode hook in main.
 
 ## Run-log — `docs/dossier/run-<slug>.md`, Bash `>>` only
 - Top: SUMMARY ≤150 lines. Per brief: agent + effort, verdict (`OK` / `DEVIATIONS (n), k
