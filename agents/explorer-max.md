@@ -1,7 +1,7 @@
 ---
 name: explorer-max
-description: Explorer with a long report (≤6k characters) for table/list answers that don't fit in 1.5k. Sonnet 5.5 medium (not Haiku, like explorer), maxTurns 60. Read-only.
-model: claude-sonnet-5-5
+description: Explorer with a long report (≤6k characters) for table/list answers that don't fit in 1.5k. Sonnet 5.6 medium (not Haiku, like explorer), maxTurns 60. Read-only.
+model: claude-sonnet-5-6
 effort: medium
 maxTurns: 60
 permissionMode: plan

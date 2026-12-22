@@ -830,6 +830,7 @@ Question: do Opus 5.6 and Sonnet 5.6 pass the roles currently on 5.5 (implemente
 - scribe (`claude-sonnet-5-6` low): passes (5 >= 4 on all tasks at both auditors, verify 9/9, 0 unacceptable).
 - auditor: `claude-opus-5-6` passes (recall equal, false alarms 2 <= 5 raw). `claude-sonnet-5-6` undecided: raw false alarms 9 > 5, corrected 0 <= 0, and the difference rests on a manual judgment.
 - No model change is applied to any agent by this benchmark; the decision is Vali's.
+  Follow-up: applied in v1.23 for `scribe`, `explorer-max` and `implementer` (Sonnet 5.6), with `implementer-opus` (Opus 5.5 low) as a fallback for a 5–10 session trial.
 
 ### Confounds / limits
 

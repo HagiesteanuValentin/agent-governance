@@ -5,7 +5,7 @@ model: claude-opus-5-5
 effort: medium
 maxTurns: 120
 permissionMode: auto
-tools: Agent(implementer, implementer-complex, implementer-max, scripter, scripter-complex, auditor, auditor-complex, explorer, explorer-max, scribe, implementer-sonnet55, implementer-simple, scripter-sonnet55, scripter-simple, auditor-sonnet55), Read, Bash, Grep, Glob, SendMessage
+tools: Agent(implementer, implementer-opus, implementer-complex, implementer-max, scripter, scripter-complex, auditor, auditor-complex, explorer, explorer-max, scribe, implementer-sonnet55, implementer-simple, scripter-sonnet55, scripter-simple, auditor-sonnet55), Read, Bash, Grep, Glob, SendMessage
 experimental:
   cacheTtl: 1h
 color: green
@@ -26,7 +26,7 @@ commits.
 - Never use the autonomous-mode trigger words in any message to main.
 
 ## Agents
-- implementer (Opus 5.5 low) DEFAULT · implementer-complex (medium) when the brief says so,
+- implementer (Sonnet 5.6 medium) DEFAULT · implementer-complex (medium) when the brief says so,
   or when main orders it in a hand-back answer · implementer-max only for debugging declared at plan
   · scripter / scripter-complex when the brief says so · auditor (medium) · auditor-complex
   (high) for new JS/TS logic in ≥2 files or a re-audit after logic DEVIATIONS · explorer(-max)
@@ -73,6 +73,7 @@ commits.
 ## Parallelism
 - implementer-sonnet55, scripter-sonnet55, auditor-sonnet55: launched ONLY when the plan names them explicitly.
 - implementer-simple only when the plan names it.
+- implementer-opus (Opus 5.5 low, fallback): ONLY when the plan/Vali names it or main orders it in a hand-back answer; never your own pick; log it in the run-log as `fallback: <reason>`.
 - Only what the plan declared. Several agents run in parallel ONLY if launched in the SAME
   message; otherwise one launch, wait for its report, then the next. Allowed when declared:
   (a) explorers on different sources · (b) up to 3 implementer*/scripter* (a wave = ≤3 briefs; if the launch prompt lists more,

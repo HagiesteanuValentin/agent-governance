@@ -275,7 +275,7 @@ def report_limit_for(agent_type):
 def severity_of(code, scope, wasted):
     """Escalation moves a code up one step at most; a worker reading its own target does not."""
     sev = SEVERITY_BASE.get(code, "low")
-    if code == "full_read_big_file" and scope.split("#")[0] in ("implementer", "implementer-complex", "implementer-max", "implementer-sonnet", "implementer-simple", "implementer-sonnet55", "scripter", "scripter-complex", "scripter-simple", "scripter-sonnet55"):
+    if code == "full_read_big_file" and scope.split("#")[0] in ("implementer", "implementer-complex", "implementer-max", "implementer-sonnet", "implementer-simple", "implementer-sonnet55", "implementer-opus", "scripter", "scripter-complex", "scripter-simple", "scripter-sonnet55"):
         return "low"
     if sev == "high":
         return "high"
@@ -2578,7 +2578,7 @@ def analyze(jsonl_path, pricing, ctx_warn=None, agents_dir=None,
         "slash_names": main_doc["slash"],
         "agent_runs_by_type": dict(sorted(by_type.items())),
         "implementer_runs": by_type.get("implementer", 0) + by_type.get("implementer-complex", 0) + by_type.get("implementer-max", 0) + by_type.get("implementer-sonnet", 0)
-                            + by_type.get("implementer-simple", 0) + by_type.get("implementer-sonnet55", 0)
+                            + by_type.get("implementer-simple", 0) + by_type.get("implementer-sonnet55", 0) + by_type.get("implementer-opus", 0)
                             + by_type.get("scripter", 0) + by_type.get("scripter-complex", 0)
                             + by_type.get("scripter-simple", 0) + by_type.get("scripter-sonnet55", 0),
         "sendmessage_continuations": main_doc["sendmessages"],

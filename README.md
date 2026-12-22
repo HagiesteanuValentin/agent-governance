@@ -27,6 +27,8 @@ brief asks for line ranges plus per-project measurement scripts. Metrics from
 
 v1.10 (2026-09-23): new defaults after r8–r16 — `auditor` runs Opus 5.5 medium, the new `auditor-complex` (high) covers new JS/TS logic in ≥2 files or a re-audit after logic deviations, `scripter` moves to Opus 5.5 low, and `implementer-complex` replaces `implementer-max` as the escalation (3rd run after 2 deviations); `implementer-max` is left for declared debugging only.
 
+v1.23 (2026-12-22): after bench-56 (`docs/experiments.md` «bench-56 (22.12)») `implementer` moves to Sonnet 5.6 medium and `scribe`/`explorer-max` to Sonnet 5.6, with the new `implementer-opus` (Opus 5.5 low) as a fallback launched only when the plan names it or main orders it after a hand-back, for a 5–10 session trial.
+
 ## The problem
 
 In a multi-agent Claude Code setup, the expensive orchestrator model burns its budget on
@@ -55,8 +57,9 @@ The orchestrator plans, writes briefs, audits diffs, reports. It does not write 
 else runs in a disposable subagent context on the cheapest model that can do the job. Only
 conclusions cross back.
 
-There are three executors. `implementer` (Opus 5.5, low effort, 100 calls) is the DEFAULT for
-any brief, logic included. `implementer-complex` (Opus 5.5, medium effort, 100 calls) is chosen
+There are three executors. `implementer` (Sonnet 5.6, medium effort, 100 calls) is the DEFAULT for
+any brief, logic included (v1.23; `implementer-opus`, Opus 5.5 low, is a fallback launched only
+when the plan names it or main orders it after a hand-back). `implementer-complex` (Opus 5.5, medium effort, 100 calls) is chosen
 at plan time for genuinely complex tasks (non-trivial cross-file logic), or as the 3rd run
 after 2 deviations of `implementer`. `implementer-max` (Opus 5.5, high
 effort, 120 calls) is neither a default nor the escalation: only debugging declared at plan
@@ -360,7 +363,7 @@ the first `Edit` landed at call 29 of 41 (197k context, 242k characters read fir
 
 **Reading through explorers (v1.5)**: main reads only `git diff --stat`, agent reports and
 one dossier — facts over 3k characters go to `explorer`, table-shaped answers to
-`explorer-max` (Sonnet 5 medium, 6k report cap, per-agent cap in `raport-lung.sh`). Each
+`explorer-max` (Sonnet 5.6 medium from v1.23, 6k report cap, per-agent cap in `raport-lung.sh`). Each
 agent gets its brief as its own file, never the whole plan. After a non-compliant audit the
 order is auditor-fix → `SendMessage` to the live implementer → `implementer-max` only for
 logic deviations with a written reason (from v1.10: `implementer-complex`; -max only for declared debugging). The analyzer flags `main_read_before_first_agent`,
@@ -549,7 +552,7 @@ session data never leaves the machine.
 ## Layout
 
 ```
-agents/     the agent definitions (explorer, implementer, implementer-complex, implementer-max,
+agents/     the agent definitions (explorer, implementer, implementer-opus, implementer-complex, implementer-max,
             implementer-sonnet, scripter, scripter-simple, scripter-complex, scribe, auditor, auditor-complex, design-lead,
             design-lead-expert, refiner, refiner-complex) — model, effort, maxTurns, allowed
             tools, fixed report format

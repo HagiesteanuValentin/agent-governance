@@ -13,13 +13,13 @@ session only.
 ## Agents
 - orchestrator (Opus 5.5 medium): executes the approved plan, launches the workers, writes the
   run-log. Its execution rules live in `agents/orchestrator.md`, not here.
-- Workers it launches: implementer (Opus 5.5 low, DEFAULT) · implementer-complex (medium,
+- Workers it launches: implementer (Sonnet 5.6 medium, DEFAULT) · implementer-opus (Opus 5.5 low, fallback: only when the plan names it or I order it after a hand-back) · implementer-complex (medium,
   cross-file logic) · implementer-max (high, declared debugging only) · scripter (low) ·
-  scripter-complex (Opus 5 medium) · auditor (medium; -complex high) · scribe.
+  scripter-complex (Opus 5 medium) · auditor (medium; -complex high) · scribe (Sonnet 5.6 low).
   implementer-sonnet only when I name it.
   implementer-simple (Sonnet 5.5 medium, experimental): at plan time, only a brief with exact values, 1-2 files or identical replacement, full verify.
   scripter-simple (Sonnet 5.5 medium, experimental): at plan time, only measurement/screenshot scripts with a complete brief and a 2× verifier; scripter stays the default.
-- Main launches directly: explorer(-max) (Sonnet 5 medium, read-only; max: report ≤6k,
+- Main launches directly: explorer(-max) (read-only; max: Sonnet 5.6 medium, report ≤6k,
   tables), advisor, the final auditor-complex; design-lead and design-lead-expert only through /polish,
   refiner(-complex) only through /refine — nothing else without my OK.
 - At plan, name the worker per brief; escalation (-complex/-max) needs one line in the plan
