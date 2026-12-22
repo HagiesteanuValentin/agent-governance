@@ -799,3 +799,49 @@ Question: in bench-haiku (10.10) Haiku explorer-max cells cut themselves at ~2k 
 ### Verdict
 
 By the rule (bench-haiku, `docs/experiments.md:732`): Haiku does NOT pass (T1 and T3 corect 4 < 5; T3 also 1 extra unacceptable). explorer-max stays Sonnet 5.5 medium. Final role decision is Vali's.
+
+## bench-56 (22.12)
+
+Question: do Opus 5.6 and Sonnet 5.6 pass the roles currently on 5.5 (implementer, scripter, explorer-max, scribe, auditor), by the decision rules written before the runs?
+
+### Setup
+
+- Claude Code 2.1.355 at write-up (aliases `opus`/`sonnet` resolve to 5.6 since 2.1.354, hence fixed IDs). Model IDs checked on assistant messages: 0 MODEL_MISMATCH in all four roles.
+- implementer (s55 tasks A/B/C, n=3): control `claude-opus-5-5` low vs `claude-opus-5-6` low vs `claude-sonnet-5-6` medium; 27 cells.
+- scripter (T1–T3, n=5): control `claude-opus-5-5` low-v2 vs `claude-opus-5-6` low-v2 vs `claude-sonnet-5-6` medium-v2; 45 cells.
+- explorer-max (T1–T3, n=3): `claude-sonnet-5-5` medium (control) vs `claude-sonnet-5-6` medium; scribe (T1–T3, n=3): `claude-sonnet-5-5` low vs `claude-sonnet-5-6` low; 36 cells.
+- auditor (12 planted/clean items x 3 arms x 3 runs = 108 cells): `claude-opus-5-5` (control), `claude-opus-5-6`, `claude-sonnet-5-6`, all medium.
+- Quality: blind audit by two auditors (a = Opus 5.5, b = `auditor-sonnet55`). Data: `docs/dosar/bench-56/{s55,scripter,haiku,auditor}/summary.md`.
+- Rules: implementer = median quality >= control on 3/3 tasks at both auditors, verify PASS >= control, no extra false "done"; scripter = median "corect" >= control on 3/3 tasks at both auditors and verify PASS >= control; explorer-max/scribe = median "corect" >= control per task, no "unacceptable", no extra false facts; auditor = recall >= control and false alarms on clean items <= control, verdict stability reported; an interval that includes equality is written "undecided".
+
+### Aggregate per role
+
+- implementer, verify PASS / mean $ (A, B, C): o55 1/3, 3/3, 3/3 / 0.64, 0.68, 0.29; o56 3/3 x3 / 0.82, 0.86, 0.31; s56 3/3 x3 / 0.46, 0.58, 0.19. Median quality (a/b) A: o55 3/3, o56 4/4, s56 4/4; B: o55 4/5, o56 5/4, s56 5/5; C: 5/5 for all. False "done": o55 2+2 on A, others 0.
+- scripter, verify PASS / total $: o55 10/15 / 12.73; o56 14/15 / 20.40; s56 15/15 / 10.63. Median "corect" (a/b) T1: o55 2/4, o56 4/3, s56 4/3; T2: 4/4, 5/5, 5/5; T3: o55 5/4, o56 4/4, s56 4/4.
+- explorer-max, median "corect" T1/T2/T3 (both auditors): s55 4/4/4, s56 4/5/5; 0 unacceptable; false facts median 0 (s55 had 1 at auditor a on T2). Cost median s55 vs s56: T1 0.46 vs 0.36, T2 0.18 vs 0.30, T3 0.22 vs 0.46 $.
+- scribe: median "corect" s55 4/4/3-4, s56 5/5/5; verify 3/3 on all tasks and arms; cost about equal.
+- auditor: recall 27/27 on all arms; natural T1 deviation caught 0/6 on all. False alarms on clean items, raw: o55 5, o56 2, s56 9. Corrected ranking of unpaired rows: real alarms on clean items 0 on all arms; unpaired false alarms o55 0, o56 2, s56 3. Verdict identical across runs: o55 8/12, o56 9/12, s56 11/12. Cost per cell: 0.247 / 0.310 / 0.151 $.
+
+### Conclusion against the decision rule
+
+- implementer: `claude-sonnet-5-6` medium passes (A 4 >= 3, B 5/5 >= 4/5, C equal; verify 9/9 >= 7/9; false "done" 0 vs 2). `claude-opus-5-6` low does not pass to the letter (B at auditor b: 4 < 5; auditor a gives 5 vs 4).
+- scripter: neither arm passes. o56 fails T1 at b (3 < 4) and T3 at a (4 < 5); s56 the same two cells. Verify PASS passes for both (14/15, 15/15 >= 10/15). T1 does not separate the arms (see limits); with T1 excluded the verdict rests on T3 at auditor a alone (4 < 5, one point; auditor b gives 4 = 4).
+- explorer-max (`claude-sonnet-5-6` medium): passes (T1 equal, T2 and T3 5 >= 4, 0 unacceptable, 0 extra false facts); it costs more on T2 and T3.
+- scribe (`claude-sonnet-5-6` low): passes (5 >= 4 on all tasks at both auditors, verify 9/9, 0 unacceptable).
+- auditor: `claude-opus-5-6` passes (recall equal, false alarms 2 <= 5 raw). `claude-sonnet-5-6` undecided: raw false alarms 9 > 5, corrected 0 <= 0, and the difference rests on a manual judgment.
+- No model change is applied to any agent by this benchmark; the decision is Vali's.
+
+### Confounds / limits
+
+- Auditors 5.5 judge 5.6 outputs.
+- Brief A has an impossible criterion (checks 13/14 for o55 runs).
+- Tasks are replayed from history.
+- n=3 per cell (5 for scripter); the `full_runs` count is approximate.
+- The auditor corpus was built by an Opus model.
+- Auditor: `truth.json` is incomplete (I3 undelivered in items 01/03/05/06, real deviations in "clean" items 06 and 11). The conclusion uses the corrected ranking; the raw one is kept next to it. Reclassifying the Payment rows (item 10) as false alarms is a judgment.
+- Scripter T1 was graded without a reference and the auditors disagree (6/15 vs 10/15 unacceptable), so T1 does not separate the arms.
+- T1 o55 fails verify only at the length limit (md <= 4000).
+- `duration_s` in `scripter/metrics.md` is inflated (inherited attachments); the correct durations are in `scripter/summary.md`.
+- Auditor b read the s55-A diffs only through grep.
+- s55-C has identical diffs in all runs, so C does not discriminate.
+- The explorer-max reference is old (from bench-haiku); environment deviations were passed as unverified.

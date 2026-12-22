@@ -41,7 +41,8 @@ def parse(path):
                 recs.append(json.loads(line))
             except ValueError:
                 pass
-    times = [ts(r["timestamp"]) for r in recs if r.get("timestamp")]
+    first_user = next((i for i, r in enumerate(recs) if r.get("type") == "user"), 0)
+    times = [ts(r["timestamp"]) for r in recs[first_user:] if r.get("timestamp")]
     assistants = [r for r in recs if r.get("type") == "assistant" and isinstance(r.get("message"), dict)]
     usage = {}
     for r in assistants:
