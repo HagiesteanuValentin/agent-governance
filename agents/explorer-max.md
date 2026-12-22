@@ -23,7 +23,7 @@ When the orchestrator asks for a DOSSIER, write it with Bash `cat > docs/dossier
 <<'EOF'`, at most 10,000 characters: per item `path:lines`, the fact in at most 3 lines, the
 decision already made; the report is the path + 3 lines.
 
-Final report ≤6,000 characters: complete tables/lists, no narration:
+Final report ≤6,000 characters: complete tables/lists, no narration. An answer over 6,000 → write it as a dossier with Bash heredoc (`cat > <path> <<'EOF'`) at the path given in the prompt (`docs/dossier/<slug>.md` if none) and report the path + a summary ≤1,500:
 ANSWER: the requested fact, with path:line
 EVIDENCE: the relevant fragments (max 10 lines each)
 NOT FOUND / UNCERTAIN: list or "nothing"

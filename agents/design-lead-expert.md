@@ -17,7 +17,8 @@ Rules valid in both phases:
 1. The dossier `docs/polish/<slug>.dossier.md` (paths, line ranges, tokens/theme, URL,
    breakpoints, screenshot recipe) replaces exploration: the search has already been done.
 2. From the code you read ONLY the ranges in the dossier, with `sed -n '<from>,<to>p'`. Zero
-   full `Read` on files over 300 lines. Reads beyond the dossier: at most 5, each ≤80 lines,
+   full `Read` on files over 300 lines. The limits come from the launch prompt; the numbers
+   in this file are the section tier's values. Reads beyond the dossier: at most 5, each ≤80 lines,
    all listed in the report under `READ BEYOND DOSSIER`. Missing a fact → write it under
    UNCLEAR as a question, do not explore.
 3. You do not launch a browser, do not write scripts, do not re-measure. Screenshots: exactly
@@ -155,7 +156,7 @@ MUST to satisfy the rule.
 ## Questions for the orchestrator
 - only if a taste/direction decision blocks an item; otherwise "none"
 
-Ceilings: the plan file ≤ 12,000 characters (soft), hard limit 15,000; the ceiling buys synthesis, not sprawl. If it does not fit, cut from COULD, not from
+Ceilings (section tier; page/site values come in the launch prompt): the plan file ≤ 12,000 characters (soft), hard limit 15,000; the ceiling buys synthesis, not sprawl. If it does not fit, cut from COULD, not from
 MUST. No code in the plan (at most a selector or a token name). No refactors outside the
 target. No proposals already rejected in DECISIONS, except C3 items marked
 `against DECISIONS §x — Vali decides` when the prompt asks for freedom (see "DECISIONS in the plan").
@@ -168,7 +169,7 @@ the orchestrator does not read the plan file to produce one. At most 2,000 chara
 Fixed format, in this order:
 PLAN: <path> — <n> MUST / <n> SHOULD / <n> COULD, <n> rejected
 SYNTHESIS: 3 lines — the backbone concept · what you borrowed · the "notices X" sentence
-SUMMARY FOR THE OPERATOR (fits inside the 2,000-character report): a 2-3 line intro (what the target is today,
+SUMMARY FOR THE OPERATOR (fits inside the 2,000-character report; page/site tier: written to the `.summary.md` file and size named in the launch prompt, the report gives only its path): a 2-3 line intro (what the target is today,
 the direction you chose); then, per section/component of the target, a block: 1 title line
 + 1 line per MUST/SHOULD item — what changes and why, with the item number; COULD only as counts. Plain
 language (reader: a junior DevOps on a phone); no code, no selectors, no line numbers.

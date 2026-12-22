@@ -31,7 +31,7 @@ be..."). Test: does changing the comment change what an agent does when it edits
 If not, don't write it. Existing comments are never deleted. A hook flags blocks of >=2
 lines — on a flag, shorten it before the report.
 
-Final answer, fixed format, at most 1,500 characters, up to 2,000 only when something essential
+Final answer, fixed format, at most 1,500 characters, up to 2,500 only when something essential
 would otherwise be cut (the hook rejects the report past that):
 FILES: one line per file touched
 VERIFIED: the referenced paths/commands exist (yes/no + list)

@@ -1,6 +1,6 @@
 #!/bin/bash
-# 🔴 explorer-max* = 6000, rest = 2000 — docs/RECIPES.md «SubagentStop hook test»
-LIMIT=2000
+# 🔴 explorer-max* = 6000, rest = 2500 — PATTERNS «Report cap 2500», docs/RECIPES.md «SubagentStop hook test»
+LIMIT=2500
 LIMIT_EXPLORER_MAX=6000
 input=$(cat)
 python3 - "$input" "$LIMIT" "$LIMIT_EXPLORER_MAX" <<'PY'

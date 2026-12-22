@@ -28,6 +28,15 @@ REGULI = (
 # 🔴 the hook's own name is excluded from signals: it would match any prompt about this hook — DECIZII «Mod autonom (04.09.2026)»
 SEMNAL = re.compile(r"\b(plec|nesupravegheat|leaving|unsupervised)\b", re.IGNORECASE)
 SEMNAL_STRICT = re.compile(r"\b(MOD AUTONOM|AUTONOMOUS MODE)\b")
+# 🔴 `auto` only as the first argument token, never in the expanded body — PATTERNS «Autonomous mode: arming and context thresholds»
+AUTO_CMD = re.compile(r"(?:^|\s)/(?:polish|refine)\s+auto(?:\s|$)")
+AUTO_ARGS = re.compile(r"<command-args>\s*auto(?:\s|<|$)")
+AUTO_EXPANDED = re.compile(r"^\s*(?:Polish the target|Refine on target|Polish pe ținta|Refine pe ținta):\s*auto(?:\s|$)")
+
+
+def auto_signal(p):
+    first = p.lstrip().split("\n", 1)[0]
+    return bool(AUTO_CMD.search(p) or AUTO_ARGS.search(p) or AUTO_EXPANDED.match(first))
 
 session_id = str(d.get("session_id") or "")
 if not session_id:
@@ -50,7 +59,7 @@ if MODE == "prompt":
             or d.get("turnOrigin") == "peer"
             or prompt.lstrip().startswith(("Another Claude session sent a message:", "<agent-message"))):
         sys.exit(0)
-    if SEMNAL.search(prompt) or SEMNAL_STRICT.search(prompt):
+    if SEMNAL.search(prompt) or SEMNAL_STRICT.search(prompt) or auto_signal(prompt):
         try:
             os.makedirs(MARKER_DIR, exist_ok=True)
             with open(MARKER, "w") as fh:

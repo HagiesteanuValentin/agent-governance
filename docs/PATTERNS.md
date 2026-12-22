@@ -270,5 +270,24 @@ Since 12.10 agents deliver their report as a `tool_use SubagentHandback` block; 
 `session_metrics.py` read only `text` blocks, so `final_text` was empty and `agent_no_report` fired falsely on scribe/auditor runs.
 The handback message is appended to `texts` once; `final_report_chars` and `long_agent_report` then work unchanged.
 SubagentStop fires only after "Report delivered to your caller.", so a block there just burns a turn: agent-aee00c1d (aerom-site) handed back, was blocked, and its shortened text reached no one.
-The cap (2000; 6000 for `explorer-max*`) is therefore enforced by `hooks/handback-cap.sh` in PreToolUse on `SubagentHandback` (deny, resend compressed).
+The cap (2500 since v1.22, was 2000; 6000 for `explorer-max*`) is therefore enforced by `hooks/handback-cap.sh` in PreToolUse on `SubagentHandback` (deny, resend compressed).
 `raport-lung.sh` reads the handback from the agent transcript and never blocks when the last report is a handback; the audit-ok marker still uses its text.
+
+## Forced hand-back while a child waits
+A worker ends its turn with its own background command while a child agent still runs; the orchestrator gets "waiting on its own background work", answers with text only, and the harness demands a hand-back (`[handback-send-enforce]`, seen 22/22).
+Rule WAIT: workers never end a turn while their own background command runs; the orchestrator keeps a named background timer (`wait-<run-log-slug>`), answers WAIT or "waiting" notifications with a tool call, and stops the timer before its final report or HAND-BACK.
+`agents/orchestrator.md` must not claim children run synchronously.
+Stop it with `pkill -f '^wait-<slug>'`: unanchored `pkill -f wait-<slug>` matches and kills the calling shell too.
+
+## write-mare: brief-0 exception
+`hooks/write-mare.sh` rejected a large brief-0 written by main, so the orchestrator started without a file.
+Exception: main writes `<scratchpad>/brief-0.md` with Write in one message and launches the orchestrator in the NEXT message, never the same.
+The `/tmp/` test runs on `os.path.normpath(path)`, so `/tmp/../home/x/brief-0.md` is rejected.
+
+## Autonomous mode: arming and context thresholds
+The `auto` first argument of `/polish` and `/refine` arms autonomous mode from the start (no questions, approve everything incl. MAYBE).
+In autonomous mode the main context block moves from 220k to 250k and the 150k warning is dropped.
+
+## Report cap 2500
+The hard cap for agent reports is 2500 characters (`explorer-max*` stays at 6000); the 1500 soft target already existed and did not stop rejections.
+Enforced in `hooks/handback-cap.sh` and `hooks/raport-lung.sh`.

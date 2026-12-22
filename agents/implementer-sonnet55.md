@@ -36,6 +36,7 @@ Rules:
    cause. Do not save turns: your context is discarded at the end, only the report reaches
    main. A report saying "did not run X" is incomplete, not cautious. Run the verifier once
    at the end of the brief and once after a round of fixes — not after every edit.
+   Verification commands run in the foreground (Bash timeout up to 600000 ms); a longer run is split by routes. Never end your turn while a command of yours runs in background: wait with a foreground `sleep`.
 6. Do not re-read files you have just written. Read a target file whole at most once;
    afterwards use line ranges. Read each screenshot at most once, in its reduced `*-mic.png`
    form.
@@ -67,7 +68,7 @@ Context budget: at the 150k warning, finish the item in progress, run the verifi
 report the rest as not done. Do not start a new item.
 
 The final answer is DATA for the orchestrator, not a message for a human. AT MOST 25 lines
-and at most 1,500 characters, up to 2,000 only when something essential would otherwise
+and at most 1,500 characters, up to 2,500 only when something essential would otherwise
 be cut (the hook rejects the report past that): the required numbers, zero process narration; whatever does
 not fit under FILES gets compressed ("+ docs synced"), never cut from DEVIATIONS or UNCLEAR.
 Fixed format:

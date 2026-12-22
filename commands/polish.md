@@ -1,6 +1,29 @@
 Polish the target: $ARGUMENTS
-Format: /polish <component | section | site> [dev-url] [lead=opus|expert]. No arguments →
-ask for the target.
+Format: /polish [auto] <component | section | page | site> [dev-url] [lead=opus|expert]. No
+arguments → ask for the target. `auto` counts only as the FIRST token of the arguments (the
+rest is multi-line prose).
+
+Tier (first thing you do, before step 1): print one line `tier: section|page|site`.
+section = a component, an element or one section; page = a whole page or ≥2 sections;
+site = ≥2 pages or "site". Every prompt to the explorer, the scripter (brief-0) and the lead
+carries the tier's numbers, written out explicitly. A number given by the operator in the
+arguments wins and is sent to ALL steps.
+
+| | section | page | site |
+|---|---|---|---|
+| dossier | 3,000 | 10,000 | 24,000 |
+| measurements | 3,000 | 12,000 | 30,000 |
+| plan soft / hard | 12,000 / 15,000 | 25,000 / 30,000 | 45,000 / 55,000 |
+| reads beyond the dossier | 5 × 80 lines | 10 × 80 | 20 × 80 |
+| operator summary | in the report | file `docs/polish/<slug>.summary.md` ≤4,000 | file ≤7,000 |
+| implementation briefs | 3 | 6 | 12 |
+
+`auto` mode (exception to "/rate and /handoff are run by the operator"): no
+AskUserQuestion; on the lead's questions take the recommended/default option; approve MUST,
+SHOULD, COULD and MAYBE, except items that break the site or leave the theme (list them in
+the final report); the summary is shown anyway; at the end run `/rate N` with the mark from
+the scale in `commands/rate.md` (5 only if what was proposed was delivered and the audit is
+OK) and the word "auto" in the note, then `/handoff`.
 
 You (main) do NOT read the target's code and do NOT propose items off the top of
 your head. The flow, in order:
@@ -40,7 +63,9 @@ your head. The flow, in order:
    SHORT ROUTE — a single run of the `design-lead` agent. Brief: the goal in one sentence, the
    target, the paths, the plan path, the sections from the sources (headings),
    the URL, breakpoints. The design-lead does not have the Agent tool and does not delegate.
-   Ask it for the file in its fixed format. Do not ask it for code. Ceilings in the brief:
+   Ask it for the file in its fixed format. Do not ask it for code. Ceilings in the brief
+   (either route, either lead): the tier's plan soft/hard, reads beyond the dossier and
+   operator summary values, written out as numbers. Plus:
    screenshots at 3 widths (the mandatory ones from CLAUDE.md, e.g. 320/390/1200), the states
    (error/success/no-JS/reduced-motion) only where the code or the resting screenshot shows a
    symptom, the measurements through a batch script, not a tool call per element; ~40 turns
@@ -57,14 +82,17 @@ your head. The flow, in order:
    target (no constraints), you have full freedom within the brand/design sources; the
    operator writes only the target and what must NOT change."
    LONG ROUTE — 2a, then 2b ∥ 2c, then 2d; no text from you between them:
-   2a. `explorer` → writes `docs/polish/<slug>.dossier.md` (≤3,000 characters): the target's
+   2a. `explorer` → writes `docs/polish/<slug>.dossier.md` (≤ the tier's dossier cap): the target's
        paths with line counts, direct imports (one level), for every relevant section from
        CLAUDE.md / DECISIONS / PATTERNS / RECIPES a `file:from-to`, the path of tokens/theme,
        URL, breakpoints, the screenshot recipe (the range from RECIPES). Paths and ranges
        only, zero copied content. Reports the path + 3 lines.
-   2b. You do not launch the worker. Write `<scratchpad>/brief-0.md`: the worker is `scripter`
+   2b. You do not launch the worker. Write `<scratchpad>/brief-0.md` with Write in one message
+       and launch the `orchestrator` in the NEXT message, never in the same one. The worker is `scripter`
        (Opus 5.5 low); it writes `scripts/verify-<slug>.mjs` (the "Task with several briefs"
-       rule from CLAUDE.md), runs it, writes `docs/polish/<slug>.measurements.md` (≤3,000:
+       rule from CLAUDE.md; it accepts a subset of routes with `--paths`, and an over-long report
+       never changes the exit code: full report to a file, summary on stdout), runs it, writes
+       `docs/polish/<slug>.measurements.md` (≤ the tier's measurements cap:
        numbers at each width — positions, dimensions, contrasts, overflow — and the paths of
        the three `-small.png` screenshots). Takes the selectors from the dossier. Does not
        propose items. No URL → just the script with the screenshot part commented out and a
@@ -93,7 +121,7 @@ your head. The flow, in order:
        "no live" in the measurements; Phase B runs without screenshots.
 3. Adversarial review (you). Read the plan file ONCE. Against:
    DECISIONS (rejected items reintroduced? ceilings?), the JS/CSS budget, the scope the
-   operator asked for, the dimensions checklist (a dimension marked "OK" without evidence →
+   operator asked for, the tier's plan cap (`wc -c` first), the dimensions checklist (a dimension marked "OK" without evidence →
    new item or question).
    Exception: when the operator's prompt asks for freedom ("don't play it safe", "wow"), an
    item marked `against DECISIONS §x — Vali decides` is NOT cut for DECISIONS; Vali decides at step 4.
@@ -118,7 +146,8 @@ your head. The flow, in order:
    `SYNTHESIS:` lines from the report. Show the operator, verbatim, the SUMMARY FOR THE
    OPERATOR section from the design-lead's own report — intro, then one block per
    section/component, one plain-language line per item (what + why) — plus its CUT/ADDED
-   BY YOU line and the plan path.
+   BY YOU line and the plan path. Tier page/site: the summary is in
+   `docs/polish/<slug>.summary.md`; read that file ONCE and show it verbatim.
    Plan from the expert: also copy verbatim the `R1…Rn` rejections list from the report. Vali
    revives a rejection by writing its number ("R3"); you send it to the live expert as a new item (`SendMessage`, counts toward the ceiling below).
    After its summary add ONE line of your own: "Cut/added by main: P<n> (reason) /
@@ -137,15 +166,19 @@ your head. The flow, in order:
    After go, WRITE each brief to `<scratchpad>/brief-N.md` from the approved items (the plan
    has no `## Brief N`; you write them, not extract them). A brief with items from the report's
    `MOTION:` line (marked `(motion)`) → write `implementer-complex` as the worker in brief-N.md;
-   take the mark from the report, do not read the plan. Launch ONE new `orchestrator` (the
-   2b one is dead) with: the plan path, the brief paths, run-log `docs/dosar/run-<slug>.md`,
+   take the mark from the report, do not read the plan. Tier section: launch ONE new
+   `orchestrator` (the 2b one is dead). Tier page/site: WAVES — a new `orchestrator` per ≤3
+   briefs, waves in sequence, run-log per wave `docs/dosar/run-<slug>-wN.md`, parallel inside a
+   wave only on disjoint files; the 3-SendMessage ceiling is per orchestrator. Each `orchestrator` gets: the plan path, the brief paths, its run-log (`docs/dosar/run-<slug>.md`, or `-wN` per wave),
    the declared parallelism, the prohibitions. You never launch the worker yourself.
    The prohibitions: as in CLAUDE.md ("The relevant prohibitions"). The brief gives: the plan
    path + the item numbers (the implementer reads its own acceptance criteria from the plan;
    you do not copy them in, you do not read the plan) + the verification (build, screenshots
    at each breakpoint in the downscaled variant, compared by IT against the acceptance).
-   Brief cap: 3 for a section/component; 6 when the target is a whole page or the whole site
-   (the design-lead-expert route). PARALLEL briefs (up to the brief cap) are allowed when the files are disjoint (e.g. assets/images vs
+   Verification in briefs: each brief runs the script only on the routes it touched
+   (`--paths`). The full run + Lighthouse (mobile 4G, ≥95 unless the project docs give another
+   threshold) runs once, in the last wave, and once more after fixes.
+   Brief cap: the tier's implementation briefs (3 / 6 / 12). PARALLEL briefs (up to the brief cap) are allowed when the files are disjoint (e.g. assets/images vs
    CSS, shared tokens/config included), none depends on another's result, at most one runs a
    build/browser (or each has its own port and `--out`); the build is done by the last brief
    or by the `orchestrator`. Declared at plan time, with the file list per brief. A worktree
@@ -177,4 +210,4 @@ Ceilings per /polish: 1 design lead (`design-lead` or `design-lead-expert`); the
 = explorer + `orchestrator` (brief 0) + the chosen lead (the expert in two phases, one launch, at most 3
 `SendMessage`), not counted in the implementation briefs; ≤2 agents in parallel on the long
 route; ≤2 explorers total; implementation briefs up to the brief cap (step 5) without a new OK from the operator. Final
-report as usual.
+report as usual, last step: one `Look at:` line with ≤3 URLs, each with the visible change.

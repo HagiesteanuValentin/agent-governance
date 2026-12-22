@@ -326,11 +326,13 @@ rap_case("explorer-max 5000 chars -> allow (under 6000)", False,
          agent_id="rm1", meta_agent_type="explorer-max-sonnet", msg="x" * 5000)
 rap_case("explorer-max 6500 chars -> block (over 6000)", True, needle="6000",
          agent_id="rm2", meta_agent_type="explorer-max-opus", msg="x" * 6500)
-rap_case("explorer 2500 chars -> block (over 2000)", True, needle="2000",
-         agent_id="rm3", agent_type="explorer", msg="x" * 2500)
+rap_case("explorer 2501 chars -> block (over 2500)", True, needle="2500",
+         agent_id="rm3", agent_type="explorer", msg="x" * 2501)
+rap_case("explorer 2400 chars -> allow (under 2500)", False,
+         agent_id="rm7", agent_type="explorer", msg="x" * 2400)
 rap_case("cell-explorer-max 5000 chars -> allow (substring)", False,
          agent_id="rm4", agent_type="cell-explorer-max-h55-high", msg="x" * 5000)
-rap_case("cell-scribe 5000 chars -> block (over 2000)", True, needle="2000",
+rap_case("cell-scribe 5000 chars -> block (over 2500)", True, needle="2500",
          agent_id="rm5", agent_type="cell-scribe-x", msg="x" * 5000)
 
 def handback_use(msg):
@@ -360,8 +362,9 @@ def hb_in(n, agent_type):
     return {"session_id": "s-hb", "tool_name": "SubagentHandback", "agent_id": "hb",
             "agent_type": agent_type, "tool_input": {"message": "x" * n}}
 
-case("handback-cap: implementer 2500 -> deny", HB_HOOK, hb_in(2500, "implementer"),
-     "deny", "cap is 2000")
+case("handback-cap: implementer 2501 -> deny", HB_HOOK, hb_in(2501, "implementer"),
+     "deny", "cap is 2500")
+case("handback-cap: implementer 2400 -> allow", HB_HOOK, hb_in(2400, "implementer"), "allow")
 case("handback-cap: implementer 500 -> allow", HB_HOOK, hb_in(500, "implementer"), "allow")
 case("handback-cap: explorer-max 5000 -> allow", HB_HOOK, hb_in(5000, "explorer-max"), "allow")
 case("handback-cap: explorer-max 6500 -> deny", HB_HOOK, hb_in(6500, "explorer-max"),

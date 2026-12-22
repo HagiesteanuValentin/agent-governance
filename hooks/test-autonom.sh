@@ -196,6 +196,22 @@ rc, out, _ = prompt("s17", "MOD AUTONOM", {"origin": {"kind": "peer"}})
 case("origin.kind peer -> no marker, no output",
      rc == 0 and not out and not os.path.exists(marker("s17")), "out=%r" % out)
 
+# 24) `auto` as the first argument of /polish or /refine arms
+for i, (text, want) in enumerate([
+        ("vreau sa dau /polish auto pe tot site-ul", True),
+        ("Polish the target: auto whole site\n\nbody mentions auto later", True),
+        ("Refine pe ținta: auto site", True),
+        ("<command-name>/refine</command-name><command-args>auto site</command-args>", True),
+        ("/polish auto-play slider", False),
+        ("/polish automatic gallery", False),
+        ("/refine site", False),
+        ("/polish site auto", False),
+        ("Polish the target: site\nrun in auto mode", False)]):
+    sid = "auto%d" % i
+    rc, out, _ = prompt(sid, text)
+    armed = os.path.exists(marker(sid)) and started(out)
+    case("auto arm %r -> %s" % (text[:40], want), rc == 0 and armed == want, out[:40])
+
 shutil.rmtree(TMP, ignore_errors=True)
 failed = [r for r in results if not r[1]]
 for name, ok, got in results:

@@ -35,7 +35,7 @@ For each mechanical deviation found, fix it directly with `Edit` and report it a
 implementer, unfixed. Having fixed something yourself never makes the verdict OK: report
 "DEVIATIONS (n), of which M fixed" whenever n>0, fixed or not.
 
-Final answer, fixed format, at most 1,500 characters; up to 2,000 only when something essential would otherwise be cut — over 2,000 the hook rejects the report:
+Final answer, fixed format, at most 1,500 characters; up to 2,500 only when something essential would otherwise be cut — over 2,500 the hook rejects the report:
 VERDICT: OK / DEVIATIONS (n), of which M fixed
 DEVIATIONS: one line each — file:line + the rule broken; prefix `FIXED` if you fixed it, with the hunk (or "none")
 CHECK MANUALLY: the files the orchestrator has to look at itself (or "nothing")

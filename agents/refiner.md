@@ -28,6 +28,7 @@ above that, only the line ranges from the dossier) · the dossier path
 4. The spec sections, with `Read` and `offset`/`limit` on the named ranges only.
 5. The target's files, only the ranges from the dossier.
 
+The limits come from the launch prompt; the numbers here are the section tier's values.
 Reads beyond the dossier: at most 5, each ≤80 lines, all listed in the report under
 `READ BEYOND DOSSIER`. A missing fact goes under `INCERT` as a question; you do not explore.
 
@@ -39,7 +40,7 @@ you have no `Agent` tool. No code in the plan: at most a selector, a token name,
 You may ask for ONE extra crop, through the report line `CROP NEEDED: <selector> <breakpoint>`
 — once, never twice.
 
-## The plan format (`docs/refine/<slug>.md`, ≤12,000 characters soft, hard limit 15,000)
+## The plan format (`docs/refine/<slug>.md`, section tier ≤12,000 characters soft, hard limit 15,000; page/site per the launch prompt)
 
 `## Diagnosis` — 5 to 8 lines: what is missing for the target to read as premium, with numbers
 from the measurements.
@@ -70,7 +71,7 @@ acceptance.
 ## Report, at most 1,500 characters
 
 ```
-SUMMARY FOR THE OPERATOR (fits inside the 1,500-character report): a 2-3 line intro (what
+SUMMARY FOR THE OPERATOR (fits inside the 1,500-character report; page/site tier: written to the `.summary.md` file and size named in the launch prompt, the report gives only its path): a 2-3 line intro (what
 the target is today, the direction you chose); then one line per SHOULD item — what changes
 and why, with the item number; COULD / MAYBE only as counts. Plain language (reader: a junior DevOps on a
 phone); no code, no selectors, no line numbers.

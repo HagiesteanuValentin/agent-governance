@@ -176,6 +176,22 @@ results.append(("garbage stdin -> exit 0, no output",
                 p.returncode == 0 and not out.strip() and not err.strip(),
                 "rc=%d" % p.returncode))
 
+# 14. autonomous marker: deny at 250k, no 150k warning
+def arm(sid):
+    os.makedirs(MARKER_DIR, exist_ok=True)
+    open(os.path.join(MARKER_DIR, "autonom-%s" % sid), "w").close()
+
+for tag, ctx, expect, needle, armed in [("a230", 230000, "allow", "", True),
+                                        ("a251", 251000, "deny", "250k", True),
+                                        ("n221", 221000, "deny", "220k", False),
+                                        ("a160", 160000, "allow", "", True)]:
+    sid = "%s-%s" % (RUN, tag)
+    main_fixture(sid, ctx)
+    if armed:
+        arm(sid)
+    case("main %s %dk Read -> %s" % ("armed" if armed else "unarmed", ctx // 1000, expect),
+         MAIN, payload(sid), expect, needle)
+
 # cleanup: markers and log rows from this run
 for f in glob.glob(os.path.join(MARKER_DIR, "*%s*" % RUN)):
     try:

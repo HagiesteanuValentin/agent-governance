@@ -43,6 +43,7 @@ total) -> before hand-back read the output (measurements file or `git diff`) aga
 brief: every function/file named in the brief is used (grep), no value is constant where the
 brief asks for variation, the requested lists/numbers match; this is reading, not a new run;
 the report has the line `CITIT: functions grep n/n · values vary yes/no · brief numbers yes/no`.
+Verification commands run in the foreground (Bash timeout up to 600000 ms); a longer run is split by routes. Never end your turn while a command of yours runs in background: wait with a foreground `sleep`. The verifier accepts a subset of routes (`--paths`); a report over the length cap does not change the exit code (full report to a file, summary on stdout).
 Edit your script with Edit, not with a `python3` heredoc or `sed -i`. Cases the
 script does not cover are NOT fixed by hand: list them under REMAINING.
 🔴 debug on slice, full run once — DECIZII «v1.14 — scripter: felie la debug»
@@ -68,7 +69,7 @@ lines — on a flag, shorten it before the report.
 Context budget: at the 150k warning, finish the item in progress, run the verifier, report
 the rest as not done.
 
-The final answer is DATA, at most 1,500 characters (2,000 hard cap, past that the hook
+The final answer is DATA, at most 1,500 characters (2,500 hard cap, past that the hook
 rejects the report), fixed format:
 SCRIPT: path + arguments
 RUN: dry-run n files / m matches -> sample -> full (git diff --stat: +a/-b on n files) -> idempotent 0

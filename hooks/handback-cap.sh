@@ -1,6 +1,7 @@
 #!/bin/bash
 # 🔴 SubagentStop runs after the handback is delivered; the cap must be enforced in PreToolUse — PATTERNS «SubagentHandback and final_text»
-LIMIT=2000
+# 🔴 agent report cap 2500, explorer-max 6000 — PATTERNS «Report cap 2500»
+LIMIT=2500
 LIMIT_EXPLORER_MAX=6000
 input=$(cat)
 python3 - "$input" "$LIMIT" "$LIMIT_EXPLORER_MAX" <<'PY' 2>/dev/null
