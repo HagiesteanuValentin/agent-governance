@@ -152,6 +152,14 @@ case("Write 30 lines in memory/ -> allow", WRITE_HOOK,
      write_in(os.path.join(TMP, "fakehome/memory/MEMORY.md"), content=body(30)), "allow")
 case("Write 30 lines in HANDOFF.md -> deny", WRITE_HOOK,
      write_in(os.path.join(TMP, "HANDOFF.md"), content=body(30)), "deny", ">20 lines from main")
+case("Write 100 lines in /tmp/x/scratchpad/brief-0.md -> allow", WRITE_HOOK,
+     write_in("/tmp/x/scratchpad/brief-0.md", content=body(100)), "allow")
+case("Write 100 lines in /repo/docs/brief-0.md -> deny", WRITE_HOOK,
+     write_in("/repo/docs/brief-0.md", content=body(100)), "deny", ">20 lines from main")
+case("Write 100 lines in /tmp/../home/x/brief-0.md -> deny", WRITE_HOOK,
+     write_in("/tmp/../home/x/brief-0.md", content=body(100)), "deny", ">20 lines from main")
+case("Write 100 lines in /tmp/x/notes.md -> deny", WRITE_HOOK,
+     write_in("/tmp/x/notes.md", content=body(100)), "deny", ">20 lines from main")
 case("Edit new_string 8 lines -> allow", WRITE_HOOK,
      write_in(os.path.join(TMP, "docs/x.md"), new_string=body(8)), "allow")
 case("Edit new_string 30 lines -> deny", WRITE_HOOK,

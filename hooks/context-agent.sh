@@ -150,25 +150,29 @@ def run():
             return
         safe = re.sub(r"[^A-Za-z0-9_.-]", "_", str(session_id) or "main")
         ctx = last_context(tp)
-        if ctx >= BLOCK_AT:
+        auto_dir = os.environ.get("CLAUDE_HOOKS_DIR") or "/tmp/claude-hooks"
+        # 🔴 autonomous marker: no 150k warning, deny at 250k — PATTERNS «Autonomous mode: arming and context thresholds»
+        armed = os.path.exists(os.path.join(auto_dir, "autonom-%s" % safe))
+        block_at = 250000 if armed else BLOCK_AT
+        if ctx >= block_at:
             reason = None
             if tool == "Read":
                 reason = ("Context >=%dk: stop reading; close the task and run /handoff "
-                          "(Bash stays free)." % (BLOCK_AT // 1000))
+                          "(Bash stays free)." % (block_at // 1000))
             elif tool == "Agent":
                 st = ti.get("subagent_type") or ""
                 if not str(st).startswith(SAFE_SUBAGENTS):
                     reason = ("Context >=%dk: scribe/auditor only; close the task and "
-                              "run /handoff." % (BLOCK_AT // 1000))
+                              "run /handoff." % (block_at // 1000))
             elif tool in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
                 fp = str(ti.get("file_path") or ti.get("notebook_path") or "")
                 if PLAN_DIR not in fp:
                     reason = ("Context >=%dk: write only into %s; close the task and "
-                              "run /handoff." % (BLOCK_AT // 1000, PLAN_DIR))
+                              "run /handoff." % (block_at // 1000, PLAN_DIR))
             if reason:
                 emit("main", "main", ctx, "deny", permissionDecision="deny",
                      permissionDecisionReason=reason)
-        if ctx >= WARN_AT and marker_once(safe, "main%dk" % (WARN_AT // 1000)):
+        if not armed and ctx >= WARN_AT and marker_once(safe, "main%dk" % (WARN_AT // 1000)):
             emit("main", "main", ctx, "warn",
                  additionalContext=("Context >=%dk: close the task, run /handoff."
                                     % (WARN_AT // 1000)))

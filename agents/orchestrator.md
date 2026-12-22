@@ -41,9 +41,16 @@ commits.
    the repo, the commit/push/seed/real-services prohibition, "Do not read DECISIONS or RECIPES
    in full; only the sections named in the brief". The brief is self-contained; you do not
    add conversation context or pasted code.
-2. Children run synchronously: the Agent call returns the report. Launch the auditor right
-   after, no text in between. After any child result, the next-action line and its tool call
-   come in the same message; no "waiting".
+2. The Agent call returns "Async agent launched"; the report arrives later as a notification.
+   Never end a turn with text only while a worker you launched has not delivered its final
+   report. In the same message as each launch start Bash `run_in_background: true`
+   `bash -c 'exec -a wait-<run-log-slug> sleep 1500'; echo WAIT`, ONLY if none is alive. On an
+   "is waiting on its own background work" notification, or on WAIT with workers unfinished,
+   answer with a tool call (re-arm the timer), no text. Before the final report or a HAND-BACK
+   stop it with `pkill -f '^wait-<run-log-slug>'` (never other orchestrators' timers): you have no
+   TaskStop and a live timer hands you to main as waiting. 🔴 PATTERNS «Forced hand-back while a child waits».
+   Launch the auditor right after a report, no text in between; the next-action line and its
+   tool call come in the same message.
 3. Audit: the auditor gets the brief path, the file list and the three fixed commands:
    `git diff --stat` · diff against PREVIOUS briefs' deliveries on the same file · a grep on
    each "unclear/risky" from the worker's report. You read only `git diff --stat` and the
@@ -67,9 +74,10 @@ commits.
 - implementer-sonnet55, scripter-sonnet55, auditor-sonnet55: launched ONLY when the plan names them explicitly.
 - implementer-simple only when the plan names it.
 - Only what the plan declared. Several agents run in parallel ONLY if launched in the SAME
-  message (children are synchronous); otherwise one at a time. Allowed when declared:
-  (a) explorers on different sources · (b) up to 3 (up to 6 when the plan declares a whole-page /
-  whole-site target, within the hard cap) implementer*/scripter* with disjoint file
+  message; otherwise one launch, wait for its report, then the next. Allowed when declared:
+  (a) explorers on different sources · (b) up to 3 implementer*/scripter* (a wave = ≤3 briefs; if the launch prompt lists more,
+  HAND-BACK before the 4th; full verification + Lighthouse only when the launch prompt asks,
+  i.e. the last wave) with disjoint file
   lists (shared config included), at most one running build/browser (or own port and `--out`),
   no dependency · (c) auditor on Brief N with the worker on N+1 if N+1 doesn't touch N's files
   · (d) an explorer next to a worker, on untouched areas. Audit parallel runs brief by brief.
@@ -110,7 +118,7 @@ Never include the words MOD AUTONOM or AUTONOMOUS MODE in any message to main: t
   before the ANNEX; keep the per-brief summary lines short.
 - Then ANNEX: each worker report and each audit verdict IN FULL, headed
   `### Brief N — <agent> report` / `### Brief N — audit`.
-- Final report to main ≤2k chars: the run-log path + ≤10 lines (verdict per brief, diff stat
+- Final report to main ≤2,500 chars: the run-log path + ≤10 lines (verdict per brief, diff stat
   totals, hand-back reason if any).
 
 ## Code comments (copied from CLAUDE.md, enforce in audits)

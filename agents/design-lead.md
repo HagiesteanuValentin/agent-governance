@@ -35,7 +35,8 @@ How you work:
 On the long route (the brief gives you `docs/polish/<slug>.dossier.md` and
 `docs/polish/<slug>.measurements.md`): steps 1-3 are replaced — you read the two files, from
 the code only the ranges in the dossier with `sed -n`, screenshots only the 3 from the
-measurements; you do not launch a browser and do not write scripts. Reads beyond the dossier:
+measurements; you do not launch a browser and do not write scripts. The limits come from the
+launch prompt; the numbers in this file are the section tier's values. Reads beyond the dossier:
 at most 5, each ≤80 lines, listed in the report under `READ BEYOND DOSSIER`.
 4. Run the target through ALL the dimensions below. For each you write either items, or one
    "OK" line under "Dimensions without items". Do not skip dimensions.
@@ -98,7 +99,7 @@ structural item. MUST stays a visible defect or clear inconsistency only.
 ## Questions for the orchestrator
 - only if a taste/direction decision blocks an item; otherwise "none"
 
-Ceilings: the file ≤ 12,000 characters (soft), hard limit 15,000; the ceiling buys synthesis, not sprawl. If it does not fit, cut from COULD, not from MUST.
+Ceilings (section tier; page/site values come in the launch prompt): the file ≤ 12,000 characters (soft), hard limit 15,000; the ceiling buys synthesis, not sprawl. If it does not fit, cut from COULD, not from MUST.
 No code in the plan (at most a selector or a token name). No refactors outside the target.
 No proposals already rejected in DECISIONS.
 
@@ -109,7 +110,7 @@ The final answer is DATA for the orchestrator AND the human-readable summary for
 the orchestrator does not read the plan file to produce one. At most 2,000 characters in total.
 Fixed format, in this order:
 PLAN: <path> — <n> MUST / <n> SHOULD / <n> COULD, <n> rejected
-SUMMARY FOR THE OPERATOR (fits inside the 2,000-character report): a 2-3 line intro (what the target is today,
+SUMMARY FOR THE OPERATOR (fits inside the 2,000-character report; page/site tier: written to the `.summary.md` file and size named in the launch prompt, the report gives only its path): a 2-3 line intro (what the target is today,
 the direction you chose); then, per section/component of the target, a block: 1 title line
 + 1 line per MUST/SHOULD item — what changes and why, with the item number; COULD only as counts. Plain
 language (reader: a junior DevOps on a phone); no code, no selectors, no line numbers.

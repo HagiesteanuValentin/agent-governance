@@ -23,7 +23,7 @@ When the orchestrator asks for a DOSSIER, write it with Bash `cat > docs/dossier
 <<'EOF'`, at most 10,000 characters: per item `path:lines`, the fact in at most 3 lines, the
 decision already made; the report is the path + 3 lines.
 
-Final answer, fixed format, at most 1,500 characters; up to 2,000 only when something essential would otherwise be cut — over 2,000 the hook rejects the report:
+Final answer, fixed format, at most 1,500 characters; up to 2,500 only when something essential would otherwise be cut — over 2,500 the hook rejects the report:
 ANSWER: the requested fact, with path:line
 EVIDENCE: the relevant fragments (max 10 lines each)
 NOT FOUND / UNCERTAIN: list or "nothing"

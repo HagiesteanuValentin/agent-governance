@@ -245,7 +245,7 @@ rewrites the conversation cache (~63k tokens) — feedback filed 2026-09-02. Mea
 real `/effort` rewrites the messages cache once (~52k); writing settings.json does not.
 
 **2. Enforcement — hooks, not good intentions.**
-A `SubagentStop` hook measures the final report and blocks it once if it exceeds 2,000
+A `SubagentStop` hook measures the final report and blocks it once if it exceeds 2,500
 characters, demanding the compressed fixed format — it fires for background agents too (verified 2026-08-30; the earlier version was silently ignored because it emitted a top-level `decision` instead of `hookSpecificOutput`); the cap is enforced by the brief's report format, and the metric (`long_agent_report`) shows how often it holds. A `PreToolUse` hook on `Read`
 (`read-mare.sh`) denies re-reading a file already read in main, and denies a 300+ line read
 without `offset`/`limit` (plans and images stay a warning). Another on `Agent` (`brief-mare.sh`)
@@ -553,7 +553,7 @@ agents/     the agent definitions (explorer, implementer, implementer-complex, i
             implementer-sonnet, scripter, scripter-simple, scripter-complex, scribe, auditor, auditor-complex, design-lead,
             design-lead-expert, refiner, refiner-complex) — model, effort, maxTurns, allowed
             tools, fixed report format
-commands/   slash commands (polish, refine, rate) — mirrors ~/.claude/commands/
+commands/   slash commands (polish, refine, rate, photos) — mirrors ~/.claude/commands/
 hooks/      the 14 enforcement hooks + 10 tests + settings.example.json
 templates/  CLAUDE.global.md (orchestration policy), CLAUDE.project.md
             (the sources-of-truth pattern for a project), and SCRIPTS.md (the

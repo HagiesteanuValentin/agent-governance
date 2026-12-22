@@ -6,7 +6,7 @@ mkdir -p "$LOG_DIR" 2>/dev/null
 payload=$(mktemp "$LOG_DIR/write-mare-XXXXXX" 2>/dev/null || mktemp) || exit 0
 cat > "$payload"
 python3 - "$payload" "$BODY_LINES" "$(dirname "$0")" <<'PY'
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 
 try:
     with open(sys.argv[1], encoding="utf-8", errors="replace") as _fh:
@@ -38,6 +38,9 @@ try:
         path = ""
     # 🔴 exempt: plan + memory; HANDOFF.md stays with the scribe — DECIZII «v1.6 — hook-uri pentru orchestrator (02.09.2026)»
     if "/.claude/plans/" in path or "/memory/" in path:
+        sys.exit(0)
+    # 🔴 brief files only under /tmp/ — PATTERNS «write-mare: brief-0 exception»
+    if os.path.normpath(path).startswith("/tmp/") and re.match(r"^brief-[0-9]+[a-z]?(-[a-z0-9-]+)?\.md$", os.path.basename(path)):
         sys.exit(0)
     body = ti.get("content")
     if not isinstance(body, str):
