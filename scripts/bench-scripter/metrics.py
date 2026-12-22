@@ -18,7 +18,7 @@ DEFAULT_ARMS = "o55-low s55-medium s55-high"
 VERIFY_RE = re.compile(r"node (\./)?scripts/")
 TASK_SCRIPT = {"T1": "scripts/verify-studii-caz.mjs", "T2": "scripts/verifica-produs.mjs",
                "T3": "scripts/verifica-index-miscare.mjs"}
-FULL_FLAGS = {"--url", "--port", "--has", "--crop"}
+FULL_FLAGS = {"--url", "--port", "--has", "--crop", "--json"}
 SEG_SPLIT = re.compile(r"&&|\|\||[;|\n&]")
 
 

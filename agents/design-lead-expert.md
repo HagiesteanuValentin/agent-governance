@@ -1,7 +1,7 @@
 ---
 name: design-lead-expert
 description: The expert design lead, on Opus 5 xhigh, two phases: concepts without data, then synthesis with measurements. Only via /polish, only when the target calls for direction/taste (site, identity, material). Receives an already-built dossier + measurements; reads only fragments.
-model: opus
+model: claude-opus-5-6
 effort: xhigh
 maxTurns: 50
 permissionMode: acceptEdits

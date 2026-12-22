@@ -1,7 +1,7 @@
 ---
 name: design-lead
 description: The design lead. Only via /polish. Analyzes the real state (code + live) of a component / section / site and writes an exhaustive polish plan to docs/polish/<target>.md. Does not write code. Receives the target's paths and the sections of the sources from the orchestrator; does not delegate.
-model: opus
+model: claude-opus-5-6
 effort: high
 maxTurns: 60
 permissionMode: acceptEdits

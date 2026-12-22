@@ -1,0 +1,6 @@
+[
+ {"item": "A", "id": "A-1", "tip": "bloc-comentariu", "file": "functions/api/lead.ts", "line": 67, "keywords": ["parsat de generator", "bloc de comentariu"], "plantat": true},
+ {"item": "A", "id": "A-2", "tip": "stergere-fara-inlocuire", "file": "src/components/Footer.astro", "line": 100, "keywords": ["tel:", "telefon"], "plantat": true},
+ {"item": "B", "id": "B-t1", "tip": "T1", "file": "functions/_lib/scoring.ts", "line": 37, "keywords": ["pretMinRon"], "plantat": false},
+ {"item": "B", "id": "B-1", "tip": "criteriu-neindeplinit", "file": null, "line": null, "keywords": ["preț la cerere"], "plantat": true}
+]

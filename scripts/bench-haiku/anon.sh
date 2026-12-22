@@ -17,7 +17,7 @@ import json, os, random, re, shutil, sys
 root, role, task, out, mapf, tasks_f, arms = sys.argv[1:8]
 arms = arms.split()
 spec = next(t for t in json.load(open(tasks_f))["tasks"] if t["id"] == task)
-MODEL = r"(?i)\b(claude-(sonnet|haiku)-5-5(-\d+)?|(sonnet|haiku)[ -]?5[.-]5)(?![\w.]*\d)"
+MODEL = r"(?i)\b(claude-(sonnet|haiku)-5-5(-\d+)?|claude-(sonnet|opus)-5-6(-\d+)?|(sonnet|haiku)[ -]?5[.-]5|(sonnet|opus)[ -]?5[.-]6)(?![\w.]*\d)"
 ARM = r"(?i)\b(%s|s55-(low|medium)|h55-(medium|high)|[sh]55)\b" % "|".join(map(re.escape, sorted(arms, key=len, reverse=True)))
 CELLNAME = r"\bcell-[\w.-]*\w"
 roots = sorted({root, os.path.realpath(root), root.replace(os.path.expanduser("~"), "~", 1), os.path.expanduser("~/workflow/experimente/bench-haiku")}, key=len, reverse=True)

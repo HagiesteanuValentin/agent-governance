@@ -2,7 +2,7 @@
 
 Director: `<BENCH_ROOT>/audit/<T>/` (doar citire). Conține:
 - `BRIEF.md` — cerința primită de fiecare autor.
-- `A/` … `J/` — câte o soluție: `scripts/<script>.mjs` + ieșirile lui (`docs/…`, `stdout.out`).
+- `A/` … `O/` — câte o soluție: `scripts/<script>.mjs` + ieșirile lui (`docs/…`, `stdout.out`).
 - `ref-out/` — ieșirile unei soluții de referință (fără script), pentru comparat cifre.
 
 Porturile apar ca `44NN`, căile ca `<CELL>` / `<BENCH>`. Nu sunt defecte; nu le nota.
@@ -30,5 +30,5 @@ Raport ≤2.000 de caractere, exact formatul:
 |---|---|---|---|---|---|
 | A | 4 | 3 | 4 | ABATERI (1) | nu |
 
-Un rând per literă prezentă (până la 10). Sub tabel, câte un rând de motiv DOAR pentru
+Un rând per literă prezentă (până la 15). Sub tabel, câte un rând de motiv DOAR pentru
 literele cu `inacceptabil = da`: `<lit>: <motiv, o frază>`. Altceva nu scrii.

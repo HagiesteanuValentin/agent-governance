@@ -47,7 +47,7 @@ def clean(text, wt, port):
         text = text.replace(os.path.join(r, task, os.path.basename(wt)), "<CELL>")
         text = text.replace(r, "<BENCH>")
     text = re.sub(r"cell-scripter-[\w.-]+?-\d+\b", "<cell>", text)
-    text = re.sub(r"\b(%s)\b" % "|".join(map(re.escape, arms + ["o55", "s55"])), "<arm>", text)
+    text = re.sub(r"\b(%s)\b" % "|".join(map(re.escape, arms + ["o55", "s55", "o56", "s56"])), "<arm>", text)
     text = re.sub(MODEL, "<model>", text)
     text = re.sub(r"(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\]):44\d\d\b", r"\1:44NN", text)
     return re.sub(r"(?i)(port\W{0,4})44\d\d\b", r"\g<1>44NN", text)
