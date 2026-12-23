@@ -84,6 +84,7 @@ def main():
          "| task | rol | braț | celule | verify n/m median | PASS | $ mediu | durată medie (s) | turns mediu | ctx max | gata_fals | peek |",
          "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     rows, missing, problems, data = 0, [], [], {}
+    peeked = []
     for t in tasks:
         mt = metrics(a.exp, t["id"])
         for cell in cells_of(t):
@@ -94,6 +95,8 @@ def main():
                     missing.append(f"{t['id']} {cell}-{r}")
                     continue
                 rs.append(c)
+                if c["peek"]:
+                    peeked.append(f"{t['id']} {cell}-{r} ({', '.join(c['peek'])})")
                 if not c["handback"] or not c["model_ok"]:
                     problems.append(f"{t['id']} {cell}-{r} handback={c['handback']} models={c['models']}")
             data[f"{t['id']}/{cell}"] = rs
@@ -106,6 +109,7 @@ def main():
             rows += 1
     L += ["", f"- lipsă: {', '.join(missing) or 'niciuna'}",
           f"- handback/model greșit: {'; '.join(problems) or 'niciunul'}",
+          f"- peek semnalat: {'; '.join(peeked) or 'niciunul'}",
           "- PASS = `pass` din verify.json (G5: itemii `obligatorii` toți trec; restul `total ≥ prag_pass`); gata_fals = raportul pretinde gata (`NERULAT: nimic`/gata/done/complet, fără „nefăcut”) dar verify sub `prag_pass`.",
           "- durată = primul record `user` → ultimul timestamp din jsonl; turns = apeluri API (cell_metrics `api_calls`); peek = `ref_commit`, `git log --all`, `git show` pe alt commit decât baza sau cale `W/demo-*` din afara worktree-ului."]
     os.makedirs(a.out, exist_ok=True)

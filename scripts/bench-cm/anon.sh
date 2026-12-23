@@ -23,7 +23,7 @@ scrub = [(re.compile(r"[\w./-]*bench-cm-\w+/cell-[\w-]+-\d+"), "<worktree>"),
          (re.compile(r"cell-cm-[\w-]+"), "<celula>"),
          (re.compile(r"claude-(opus|sonnet|haiku)[\w.-]*", re.I), "<model>"),
          (re.compile(r"\b(opus|sonnet|haiku)\b(\s*\d+(\.\d+)?)?", re.I), "<model>"),
-         (re.compile(r"\b[os]5[56]\b", re.I), "<brat>")]
+         (re.compile(r"(?<![A-Za-z])[os]5[56](?:[mh]\d)?(?![0-9])", re.I), "<brat>")]
 mapping = {}
 for i, c in enumerate(cells, 1):
     nn = f"run-{i:02d}"

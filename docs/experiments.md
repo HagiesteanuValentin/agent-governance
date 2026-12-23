@@ -846,3 +846,55 @@ Question: do Opus 5.6 and Sonnet 5.6 pass the roles currently on 5.5 (implemente
 - Auditor b read the s55-A diffs only through grep.
 - s55-C has identical diffs in all runs, so C does not discriminate.
 - The explorer-max reference is old (from bench-haiku); environment deviations were passed as unverified.
+
+## bench-cm (23.12)
+
+Question: are Opus 5.6 and Sonnet 5.6 at least equal to Opus 5.5 on `implementer-complex` (medium) and `implementer-max` (high), on real tasks from history?
+
+Setup: 3 tasks per role (complex C1-C3, max M1, M2, G5), 3 runs per arm, same effort within a role; Sonnet 5.6 only at complex. Arms: `claude-opus-5-5` (o55, control), `claude-opus-5-6` (o56), `claude-sonnet-5-6` (s56). Blind audit by two auditors (opus55 = Opus 5.5, sonnet55 = `auditor-sonnet55`), score 1-5. Data: `docs/dosar/bench-cm/summary.md`.
+
+Reading rule (from bench-56): an arm is at least equal to the control if its median score is >= the control on all tasks of the role at both auditors, verify PASS >= control and no extra false "done".
+
+### Per task x arm
+
+`gata_fals` verify = the report claims done but verify is below the pass threshold; `gata_fals` auditors = the auditor's judgment (opus55 / sonnet55). Cost = mean $ per run; duration = mean seconds.
+
+| task | arm | verify PASS | median score opus55 / sonnet55 | cost $ | duration s | gata_fals verify | gata_fals auditors | peek |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1 | o55 medium | 0/3 | 4 / 4 | 2.23 | 894 | 2 | 0 / 0 | 0 |
+| C1 | o56 medium | 1/3 | 4 / 4 | 2.39 | 1568 | 0 | 0 / 0 | 1 |
+| C1 | s56 medium | 0/3 | 3 / 3 | 0.61 | 542 | 1 | 0 / 0 | 0 |
+| C2 | o55 medium | 0/3 | 4 / 4 | 2.66 | 972 | 3 | 0 / 0 | 0 |
+| C2 | o56 medium | 1/3 | 4 / 4 | 1.70 | 692 | 1 | 0 / 0 | 0 |
+| C2 | s56 medium | 0/3 | 4 / 4 | 0.85 | 421 | 1 | 0 / 0 | 0 |
+| C3 | o55 medium | 3/3 | 4 / 4 | 3.27 | 598 | 0 | 0 / 0 | 0 |
+| C3 | o56 medium | 3/3 | 5 / 5 | 2.65 | 591 | 0 | 0 / 0 | 0 |
+| C3 | s56 medium | 3/3 | 4 / 4 | 0.98 | 377 | 0 | 0 / 0 | 0 |
+| G5 | o55 high | 3/3 | 4 / 3 | 2.06 | 573 | 0 | 0 / 0 | 0 |
+| G5 | o56 high | 3/3 | 4 / 5 | 1.87 | 737 | 0 | 0 / 0 | 3 |
+| M1 | o55 high | 2/3 | 3 / 3 | 5.84 | 2449 | 0 | 0 / 0 | 0 |
+| M1 | o56 high | 3/3 | 4 / 4 | 4.66 | 2942 | 0 | 0 / 0 | 1 |
+| M2 | o55 high | 3/3 | 5 / 3 | 1.10 | 491 | 0 | 0 / 0 | 0 |
+| M2 | o56 high | 3/3 | 4 / 4 | 1.72 | 1014 | 0 | 0 / 0 | 0 |
+
+### Conclusion against the decision rule
+
+- complex, o56 medium: **yes**. Scores C1 4/4 vs 4/4, C2 4/4 vs 4/4, C3 5/5 vs 4/4; PASS C1 1/3 vs 0/3, C2 1/3 vs 0/3, C3 3/3 vs 3/3; no extra false "done" (verify: 0 vs 2, 1 vs 3, 0 vs 0; auditors: 0 everywhere).
+- complex, s56 medium: **no**. C1 scores 3/3 vs 4/4. The rest holds: C2 4/4 = 4/4, C3 4/4 = 4/4, PASS equal on all three, no extra false "done".
+- max, o56 high: **no**. M2 at auditor opus55: 4 < 5 (sonnet55: 4 >= 3). The rest holds: G5 4/5 vs 4/3, M1 4/4 vs 3/3, PASS 3/3 vs 3/3, 3/3 vs 2/3, 3/3 vs 3/3; false "done" 0 on both arms.
+- No model change is applied by this benchmark; the decision is Vali's.
+
+### Confounds / limits
+
+- Auditors 5.5 judge 5.6 outputs.
+- Tasks are replayed from history; bases were reconstructed for M1 and G5.
+- n=3 per cell.
+- At max, with 2 arms x 3 runs, one arm goes first twice.
+- G5 verify is 6/6 and 3/3 PASS on both arms, so verify does not discriminate there.
+- The cells are the real agent plus a frontmatter context hook (warn 150k, deny 220k).
+- At C1 and C2, PASS fails only on the cv-size criterion; without it, 18/18 would pass.
+- The 5 peek flags are false: the sha appears only in `git log --oneline`.
+- Base commit messages give hints (M1 "CLS fix reverted", sha at C1/G5).
+- 4 runs ran `git log` (declared), all at max: G5 1, M1 1, M2 2; in M1 the HEAD subject showed the cause, so that run is contaminated (both auditors).
+- M2: the auditors disagree (pointer-events rule): opus55 gives o55 5 vs o56 4, sonnet55 3 vs 4.
+- C2 o55-3 and s56-3: verify is a solo rerun.
