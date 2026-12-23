@@ -1,7 +1,7 @@
 ---
 name: implementer-max
-description: The debugging implementer (Opus 5.5 high) — ONLY debugging declared at plan time, with a written reason. Not a default and not the escalation: `implementer` (low) covers every brief; `implementer-complex` (medium) is the plan-time choice for cross-file logic and the 3rd run after 2 DEVIATIONS.
-model: claude-opus-5-5
+description: The debugging implementer (Opus 5.6 high) — ONLY debugging declared at plan time, with a written reason. Not a default and not the escalation: `implementer` (Sonnet 5.6 medium) covers every brief; `implementer-complex` (medium) is the plan-time choice for cross-file logic and the 3rd run after 2 DEVIATIONS. Fallback on the old model is `implementer-max-o55`.
+model: claude-opus-5-6
 effort: high
 maxTurns: 120
 permissionMode: auto

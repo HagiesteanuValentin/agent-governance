@@ -275,7 +275,7 @@ def report_limit_for(agent_type):
 def severity_of(code, scope, wasted):
     """Escalation moves a code up one step at most; a worker reading its own target does not."""
     sev = SEVERITY_BASE.get(code, "low")
-    if code == "full_read_big_file" and scope.split("#")[0] in ("implementer", "implementer-complex", "implementer-max", "implementer-sonnet", "implementer-simple", "implementer-sonnet55", "implementer-opus", "scripter", "scripter-complex", "scripter-simple", "scripter-sonnet55"):
+    if code == "full_read_big_file" and scope.split("#")[0] in ("implementer", "implementer-complex", "implementer-max", "implementer-sonnet", "implementer-simple", "implementer-sonnet55", "implementer-opus", "implementer-complex-o55", "implementer-max-o55", "scripter", "scripter-complex", "scripter-simple", "scripter-sonnet55", "scripter-opus"):
         return "low"
     if sev == "high":
         return "high"
@@ -2579,8 +2579,9 @@ def analyze(jsonl_path, pricing, ctx_warn=None, agents_dir=None,
         "agent_runs_by_type": dict(sorted(by_type.items())),
         "implementer_runs": by_type.get("implementer", 0) + by_type.get("implementer-complex", 0) + by_type.get("implementer-max", 0) + by_type.get("implementer-sonnet", 0)
                             + by_type.get("implementer-simple", 0) + by_type.get("implementer-sonnet55", 0) + by_type.get("implementer-opus", 0)
+                            + by_type.get("implementer-complex-o55", 0) + by_type.get("implementer-max-o55", 0)
                             + by_type.get("scripter", 0) + by_type.get("scripter-complex", 0)
-                            + by_type.get("scripter-simple", 0) + by_type.get("scripter-sonnet55", 0),
+                            + by_type.get("scripter-simple", 0) + by_type.get("scripter-sonnet55", 0) + by_type.get("scripter-opus", 0),
         "sendmessage_continuations": main_doc["sendmessages"],
     }
     calls = main_calls
@@ -2720,8 +2721,8 @@ def analyze(jsonl_path, pricing, ctx_warn=None, agents_dir=None,
             brief_seen.add(key)
         if w.get("brief_debugging"):
             continue
-        if not (w["type"] == "implementer-max"
-                or (w["type"] == "implementer-complex" and rerun)):
+        if not (w["type"] in ("implementer-max", "implementer-max-o55")
+                or (w["type"] in ("implementer-complex", "implementer-complex-o55") and rerun)):
             continue
         at = w.get("launched_at") or w.get("started")
         if not at:

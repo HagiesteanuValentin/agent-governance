@@ -13,8 +13,8 @@ session only.
 ## Agents
 - orchestrator (Opus 5.5 medium): executes the approved plan, launches the workers, writes the
   run-log. Its execution rules live in `agents/orchestrator.md`, not here.
-- Workers it launches: implementer (Sonnet 5.6 medium, DEFAULT) · implementer-opus (Opus 5.5 low, fallback: only when the plan names it or I order it after a hand-back) · implementer-complex (medium,
-  cross-file logic) · implementer-max (high, declared debugging only) · scripter (low) ·
+- Workers it launches: implementer (Sonnet 5.6 medium, DEFAULT) · fallbacks implementer-opus (Opus 5.5 low), `*-o55`, `scripter-opus` (only when the plan names one or I order it after a hand-back) · implementer-complex (Opus 5.6 medium,
+  cross-file logic) · implementer-max (Opus 5.6 high, declared debugging only) · scripter (Sonnet 5.6 medium) ·
   scripter-complex (Opus 5 medium) · auditor (medium; -complex high) · scribe (Sonnet 5.6 low).
   implementer-sonnet only when I name it.
   implementer-simple (Sonnet 5.5 medium, experimental): at plan time, only a brief with exact values, 1-2 files or identical replacement, full verify.

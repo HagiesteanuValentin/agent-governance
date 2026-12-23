@@ -66,7 +66,7 @@ your head. The flow, in order:
        message, then launch ONE `orchestrator` in background in the NEXT message (never the same
        one; the explorer goes out with it) with: the brief-0 path, run-log `docs/dosar/run-<slug>.md`,
        "a single brief", the prohibitions; no plan path (the plan comes at step 3).
-       Worker named in brief-0: `scripter` (Opus 5.5 low). Brief-0:
+       Worker named in brief-0: `scripter` (Sonnet 5.6 medium). Brief-0:
        Goal: write and run `scripts/verify-<slug>.mjs`, which produces the three screenshots
        and `docs/refine/<slug>.measurements.md`. If a script from /polish already exists for
        this slug, adapt it instead of writing a new one.

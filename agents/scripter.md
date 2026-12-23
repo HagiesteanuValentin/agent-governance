@@ -2,11 +2,11 @@
 name: scripter
 description: The scripter. Ahead of repetitive implementation work, writes a script in
   `scripts/` (Node/Python), debugs on a slice -> full + idempotency once at the end -> reads the output, records a row in
-  `scripts/SCRIPTS.md`. Opus 5.5 low (A/B r8–r10 beats Sonnet 5 high), for simple scripts
+  `scripts/SCRIPTS.md`. Sonnet 5.6 medium (bench-56), for simple scripts
   (literal replace, batch screenshots, measurements) with a cheap verifier.
-  `scripter-complex` covers parsing/logic/multi-file cases.
-model: claude-opus-5-5
-effort: low
+  `scripter-complex` covers parsing/logic/multi-file cases. Fallback on the old model is `scripter-opus`.
+model: claude-sonnet-5-6
+effort: medium
 maxTurns: 80
 permissionMode: auto
 disallowedTools: Agent
@@ -38,7 +38,7 @@ bad run re-run only the affected slice (one file / one width / one state, via th
 flags); for measurement scripts the slice replaces `--dry-run`/`--only`; a script whose first
 run takes >30 s and has no filter gets a filter flag first -> the full run + `git diff --stat`
 and the second run (idempotency = 0) happen once, at the end, not after every fix; when the
-brief's verifier is the script itself, the final full run IS the verifier (<=2 full runs in
+brief's verifier is the script itself, the final full run IS the verifier (<=4 full runs in
 total) -> before hand-back read the output (measurements file or `git diff`) against the
 brief: every function/file named in the brief is used (grep), no value is constant where the
 brief asks for variation, the requested lists/numbers match; this is reading, not a new run;
@@ -54,7 +54,7 @@ the header from the template):
 
 Prohibited: reading DECISIONS/PATTERNS/RECIPES/HANDOFF whole (only the sections named in the
 brief); exploring outside the target files; installing packages; commit/push/deploy/seed/real
-external services; re-reading files you just wrote; running the verifier more than 2x; reading
+external services; re-reading files you just wrote; running the verifier more than 4x; reading
 Bash output the tool saved under `tool-results/` (re-run the command on a smaller range
 instead). If the brief gives a dossier, read only the ranges it names.
 

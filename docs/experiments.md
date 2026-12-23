@@ -883,6 +883,7 @@ Reading rule (from bench-56): an arm is at least equal to the control if its med
 - complex, s56 medium: **no**. C1 scores 3/3 vs 4/4. The rest holds: C2 4/4 = 4/4, C3 4/4 = 4/4, PASS equal on all three, no extra false "done".
 - max, o56 high: **no**. M2 at auditor opus55: 4 < 5 (sonnet55: 4 >= 3). The rest holds: G5 4/5 vs 4/3, M1 4/4 vs 3/3, PASS 3/3 vs 3/3, 3/3 vs 2/3, 3/3 vs 3/3; false "done" 0 on both arms.
 - No model change is applied by this benchmark; the decision is Vali's.
+- Vali's decision (23.12), applied in v1.24: `implementer-complex` and `implementer-max` move to Opus 5.6, `scripter` to Sonnet 5.6 medium (on the basis of bench-56, not this benchmark), with these reservations: max did not pass the reading rule (M2 at auditor opus55, 4 < 5), n=3 per cell, 5.5 auditors judged 5.6 outputs; fallbacks `implementer-complex-o55`, `implementer-max-o55`, `scripter-opus` (the pre-v1.24 models), launched only when the plan/Vali names them or main orders it after a hand-back; on a 5–10 session trial.
 
 ### Confounds / limits
 

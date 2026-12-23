@@ -29,6 +29,8 @@ v1.10 (2026-09-23): new defaults after r8–r16 — `auditor` runs Opus 5.5 medi
 
 v1.23 (2026-12-22): after bench-56 (`docs/experiments.md` «bench-56 (22.12)») `implementer` moves to Sonnet 5.6 medium and `scribe`/`explorer-max` to Sonnet 5.6, with the new `implementer-opus` (Opus 5.5 low) as a fallback launched only when the plan names it or main orders it after a hand-back, for a 5–10 session trial.
 
+v1.24 (2026-12-23): after bench-cm (`docs/experiments.md` «bench-cm (23.12)») `implementer-complex` and `implementer-max` move to Opus 5.6 and, on the basis of bench-56, `scripter` to Sonnet 5.6 medium, with `implementer-complex-o55`, `implementer-max-o55` and `scripter-opus` (the old models) as fallbacks launched only when the plan names them or main orders it after a hand-back, for a 5–10 session trial (max did not pass the benchmark's reading rule on one task at one auditor).
+
 ## The problem
 
 In a multi-agent Claude Code setup, the expensive orchestrator model burns its budget on
@@ -59,9 +61,9 @@ conclusions cross back.
 
 There are three executors. `implementer` (Sonnet 5.6, medium effort, 100 calls) is the DEFAULT for
 any brief, logic included (v1.23; `implementer-opus`, Opus 5.5 low, is a fallback launched only
-when the plan names it or main orders it after a hand-back). `implementer-complex` (Opus 5.5, medium effort, 100 calls) is chosen
+when the plan names it or main orders it after a hand-back). `implementer-complex` (Opus 5.6, medium effort, 100 calls) is chosen
 at plan time for genuinely complex tasks (non-trivial cross-file logic), or as the 3rd run
-after 2 deviations of `implementer`. `implementer-max` (Opus 5.5, high
+after 2 deviations of `implementer`. `implementer-max` (Opus 5.6, high
 effort, 120 calls) is neither a default nor the escalation: only debugging declared at plan
 time with a written reason. Worker turns and
 tokens are not a cost to save: the worker's

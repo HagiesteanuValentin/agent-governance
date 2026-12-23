@@ -2,7 +2,7 @@
 name: scripter-sonnet55
 description: EXPERIMENTAL (Sonnet 5.5) — only when Vali names it; not a default, not an escalation. The scripter. Ahead of repetitive implementation work, writes a script in
   `scripts/` (Node/Python), debugs on a slice -> full + idempotency once at the end -> reads the output, records a row in
-  `scripts/SCRIPTS.md`. Same role and body as `scripter`, on Sonnet 5.5 medium; `scripter` stays the default. For simple scripts
+  `scripts/SCRIPTS.md`. Same role and body as `scripter` (Sonnet 5.6 medium), on Sonnet 5.5 medium; `scripter` stays the default. For simple scripts
   (literal replace, batch screenshots, measurements) with a cheap verifier.
   `scripter-complex` covers parsing/logic/multi-file cases.
 model: claude-sonnet-5-5

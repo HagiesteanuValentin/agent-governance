@@ -18,10 +18,10 @@ project has its own HANDOFF / PATTERNS / DECISIONS.
   | `explorer-max` | cheap (Sonnet 5.6) | medium | 60 | read-only, report ≤6k, for table-shaped answers (v1.5, A/B 30.08, `docs/experiments.md`) |
   | `implementer` | cheap (Sonnet 5.6) | medium | 100 | default for any brief, including logic (v1.23, bench-56) |
   | `implementer-opus` | expensive (Opus 5.5) | low | 100 | fallback (v1.23): only when the plan names it or main orders it after a hand-back; logged as `fallback: <reason>` |
-  | `implementer-complex` | expensive | medium | 100 | plan-time choice for multi-file logic / declared debugging |
-  | `implementer-max` | expensive | high | 120 | escalation only: re-send after a failed audit, or debugging declared at plan time |
+  | `implementer-complex` | expensive (Opus 5.6) | medium | 100 | plan-time choice for multi-file logic / declared debugging |
+  | `implementer-max` | expensive (Opus 5.6) | high | 120 | escalation only: re-send after a failed audit, or debugging declared at plan time |
   | `implementer-sonnet` | cheap (sonnet) | high | 100 | retired v1.9 — briefs with a cheap checker only, no cross-file JS/TS debugging |
-  | `scripter` / `scripter-complex` | cheap / expensive | high / medium | 80 / 100 | write + run a one-off or reusable script under `scripts/` before repetitive edits; log it in `scripts/SCRIPTS.md` |
+  | `scripter` / `scripter-complex` | cheap (Sonnet 5.6) / expensive | medium / medium | 80 / 100 | write + run a one-off or reusable script under `scripts/` before repetitive edits; log it in `scripts/SCRIPTS.md` |
   | `scribe` | cheap (Sonnet 5.6) | low | 40 | docs, renames, one-line fixes |
   | `auditor` | expensive | high | 60 | diffs over 150 lines / 3 files / new JS logic; reads, plus mechanical fixes via Edit (v1.4.1: tested against medium, medium misses silent deletions — stays high) |
   | `design-lead` | expensive | high | 60 | read-only + one plan file; gets paths and section headings, does not delegate; only via /polish |

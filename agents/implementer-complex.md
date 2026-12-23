@@ -1,7 +1,7 @@
 ---
 name: implementer-complex
-description: The complex implementer (Opus 5.5 medium). Chosen AT PLAN for a genuinely complex task (non-trivial cross-file logic) OR as the 3rd run after 2 DEVIATIONS of `implementer`; `implementer` (Opus low) is the default for everything else; `implementer-max` ONLY for debugging declared at plan.
-model: claude-opus-5-5
+description: The complex implementer (Opus 5.6 medium). Chosen AT PLAN for a genuinely complex task (non-trivial cross-file logic) OR as the 3rd run after 2 DEVIATIONS of `implementer`; `implementer` (Sonnet 5.6 medium) is the default for everything else; `implementer-max` ONLY for debugging declared at plan. Fallback on the old model is `implementer-complex-o55`.
+model: claude-opus-5-6
 effort: medium
 maxTurns: 100
 permissionMode: auto

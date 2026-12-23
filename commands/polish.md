@@ -89,7 +89,7 @@ your head. The flow, in order:
        only, zero copied content. Reports the path + 3 lines.
    2b. You do not launch the worker. Write `<scratchpad>/brief-0.md` with Write in one message
        and launch the `orchestrator` in the NEXT message, never in the same one. The worker is `scripter`
-       (Opus 5.5 low); it writes `scripts/verify-<slug>.mjs` (the "Task with several briefs"
+       (Sonnet 5.6 medium); it writes `scripts/verify-<slug>.mjs` (the "Task with several briefs"
        rule from CLAUDE.md; it accepts a subset of routes with `--paths`, and an over-long report
        never changes the exit code: full report to a file, summary on stdout), runs it, writes
        `docs/polish/<slug>.measurements.md` (≤ the tier's measurements cap:

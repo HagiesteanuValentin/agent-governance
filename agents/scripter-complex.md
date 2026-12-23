@@ -1,7 +1,7 @@
 ---
 name: scripter-complex
 description: The complex scripter (Opus 5.5 medium). Parsing, multi-file logic, a non-trivial
-  verifier, debugging on a slice -> full + idempotency once at the end -> reads the output. Chosen at plan time by the orchestrator; `scripter` (Opus low)
+  verifier, debugging on a slice -> full + idempotency once at the end -> reads the output. Chosen at plan time by the orchestrator; `scripter` (Sonnet 5.6 medium)
   covers the simple cases. Escalation after failure: `implementer-complex`, not a second scripter.
 model: claude-opus-5-5
 effort: medium
