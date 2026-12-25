@@ -1,7 +1,7 @@
 ---
 name: auditor
-description: The auditor (Opus 5.5 medium, DEFAULT). Reads a delivery's diff in its own context and reports only the deviations from the brief, from DECISIONS and from the definition of done. Read-only, plus mechanical fixes (≤20 lines/file, ≤3 files) via Edit. `auditor-complex` (high) for new JS/TS logic in ≥2 files or a re-audit after logic DEVIATIONS.
-model: claude-opus-5-5
+description: The auditor (Opus 5.6 medium, DEFAULT). Reads a delivery's diff in its own context and reports only the deviations from the brief, from DECISIONS and from the definition of done. Read-only, plus mechanical fixes (≤20 lines/file, ≤3 files) via Edit. `auditor-complex` (high) for new JS/TS logic in ≥2 files or a re-audit after logic DEVIATIONS. Fallback on the old model: `auditor-o55`.
+model: claude-opus-5-6
 effort: medium
 maxTurns: 60
 permissionMode: acceptEdits

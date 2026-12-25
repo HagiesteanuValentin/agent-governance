@@ -5,7 +5,7 @@ telemetry. Cheap models do the work, the expensive model only plans and audits, 
 stop verbose agents from flooding the orchestrator's context.
 
 Current version: **v1.14** (2026-09-28) — Fable plans and gives the verdict, an
-`orchestrator` agent (Opus 5.5, medium) executes the briefs and launches
+`orchestrator` agent (Opus 5.6, medium) executes the briefs and launches
 implementer/auditor sub-agents; `/polish` and `/refine` now hand off their briefs to it.
 Intermediate versions (v1.8.1 analyzer fix, v1.8.2 effort gate, v1.10 model defaults, v1.11
 orchestrator, v1.12 analyzer false flags + orchestrator keep-alive (replaced by main's KEEPALIVE timer in v1.21), v1.13 user /effort adopted as
@@ -30,6 +30,8 @@ v1.10 (2026-09-23): new defaults after r8–r16 — `auditor` runs Opus 5.5 medi
 v1.23 (2026-12-22): after bench-56 (`docs/experiments.md` «bench-56 (22.12)») `implementer` moves to Sonnet 5.6 medium and `scribe`/`explorer-max` to Sonnet 5.6, with the new `implementer-opus` (Opus 5.5 low) as a fallback launched only when the plan names it or main orders it after a hand-back, for a 5–10 session trial.
 
 v1.24 (2026-12-23): after bench-cm (`docs/experiments.md` «bench-cm (23.12)») `implementer-complex` and `implementer-max` move to Opus 5.6 and, on the basis of bench-56, `scripter` to Sonnet 5.6 medium, with `implementer-complex-o55`, `implementer-max-o55` and `scripter-opus` (the old models) as fallbacks launched only when the plan names them or main orders it after a hand-back, for a 5–10 session trial (max did not pass the benchmark's reading rule on one task at one auditor).
+
+v1.25 (2026-12-25): `orchestrator`, `auditor`, `auditor-complex` and `scripter-complex` move to Opus 5.6 at unchanged effort, with `orchestrator-o55`, `auditor-o55`, `auditor-complex-o55` and `scripter-complex-o55` (Opus 5.5) as fallbacks launched only when the plan names them or main orders it after a hand-back; `auditor` rests on bench-56 (`docs/experiments.md` «bench-56 (22.12)»), `auditor-complex` and `scripter-complex` on bench-cm only as an approximation (not measured directly), and `orchestrator` was not measured (claude_code_king's decision).
 
 ## The problem
 
@@ -400,7 +402,7 @@ with `HOOK=~/.claude/hooks/autonom.sh`.
 
 ### Orchestrator (v1.11)
 
-After ExitPlanMode, execution moves to a background `orchestrator` agent (Opus 5.5 medium)
+After ExitPlanMode, execution moves to a background `orchestrator` agent (Opus 5.6 medium)
 that launches implementer/auditor agents per brief instead of Fable doing it turn by turn.
 Fable keeps plan mode, advisor, and the final verdict + commit, read from the orchestrator's
 run-log summary. Hand-back is strict: the orchestrator stops on any unresolved logic

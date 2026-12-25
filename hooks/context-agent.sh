@@ -17,7 +17,8 @@ PER_TYPE = False
 TYPE_LIMITS = {"implementer-sonnet": (100000, 150000),
                "scripter": (100000, 150000),
                "scripter-opus": (100000, 150000),
-               "orchestrator": (120000, 170000)}
+               "orchestrator": (120000, 170000),
+               "orchestrator-o55": (120000, 170000)}
 AGENT_PREFIXES = ("implementer", "scripter", "orchestrator")
 PLAN_DIR = "/.claude/plans/"
 SAFE_SUBAGENTS = ("scribe", "auditor")

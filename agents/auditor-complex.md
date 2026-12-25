@@ -1,7 +1,7 @@
 ---
 name: auditor-complex
-description: The complex auditor (Opus 5.5 high). Same job as `auditor`, chosen for new JS/TS logic in ≥2 files or a re-audit after logic DEVIATIONS; `auditor` (medium) is the default.
-model: claude-opus-5-5
+description: The complex auditor (Opus 5.6 high). Same job as `auditor`, chosen for new JS/TS logic in ≥2 files or a re-audit after logic DEVIATIONS; `auditor` (medium) is the default. Fallback on the old model: `auditor-complex-o55`.
+model: claude-opus-5-6
 effort: high
 maxTurns: 60
 permissionMode: acceptEdits

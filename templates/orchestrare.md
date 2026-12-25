@@ -11,11 +11,11 @@ session only.
   change scope silently.
 
 ## Agents
-- orchestrator (Opus 5.5 medium): executes the approved plan, launches the workers, writes the
+- orchestrator (Opus 5.6 medium): executes the approved plan, launches the workers, writes the
   run-log. Its execution rules live in `agents/orchestrator.md`, not here.
 - Workers it launches: implementer (Sonnet 5.6 medium, DEFAULT) · fallbacks implementer-opus (Opus 5.5 low), `*-o55`, `scripter-opus` (only when the plan names one or I order it after a hand-back) · implementer-complex (Opus 5.6 medium,
   cross-file logic) · implementer-max (Opus 5.6 high, declared debugging only) · scripter (Sonnet 5.6 medium) ·
-  scripter-complex (Opus 5 medium) · auditor (medium; -complex high) · scribe (Sonnet 5.6 low).
+  scripter-complex (Opus 5.6 medium) · auditor (medium; -complex high) · scribe (Sonnet 5.6 low).
   implementer-sonnet only when I name it.
   implementer-simple (Sonnet 5.5 medium, experimental): at plan time, only a brief with exact values, 1-2 files or identical replacement, full verify.
   scripter-simple (Sonnet 5.5 medium, experimental): at plan time, only measurement/screenshot scripts with a complete brief and a 2× verifier; scripter stays the default.

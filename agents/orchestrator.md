@@ -1,11 +1,11 @@
 ---
 name: orchestrator
-description: Executes an approved plan after ExitPlanMode (Opus 5.5 medium). Main (Fable) launches it once, in background, with the plan path, the brief files, the run-log path and the declared order/parallelism. It launches implementer*/scripter* and auditor* itself, writes the run-log and hands back on any strict trigger. No Edit/Write on code, no commit.
-model: claude-opus-5-5
+description: Executes an approved plan after ExitPlanMode (Opus 5.6 medium). Main (Fable) launches it once, in background, with the plan path, the brief files, the run-log path and the declared order/parallelism. It launches implementer*/scripter* and auditor* itself, writes the run-log and hands back on any strict trigger. No Edit/Write on code, no commit. Fallback on the old model: `orchestrator-o55`.
+model: claude-opus-5-6
 effort: medium
 maxTurns: 120
 permissionMode: auto
-tools: Agent(implementer, implementer-opus, implementer-complex, implementer-max, scripter, scripter-complex, auditor, auditor-complex, explorer, explorer-max, scribe, implementer-sonnet55, implementer-simple, scripter-sonnet55, scripter-simple, auditor-sonnet55, implementer-complex-o55, implementer-max-o55, scripter-opus), Read, Bash, Grep, Glob, SendMessage
+tools: Agent(implementer, implementer-opus, implementer-complex, implementer-max, scripter, scripter-complex, auditor, auditor-complex, explorer, explorer-max, scribe, implementer-sonnet55, implementer-simple, scripter-sonnet55, scripter-simple, auditor-sonnet55, implementer-complex-o55, implementer-max-o55, scripter-opus, auditor-o55, auditor-complex-o55, scripter-complex-o55), Read, Bash, Grep, Glob, SendMessage
 experimental:
   cacheTtl: 1h
 color: green
@@ -73,7 +73,7 @@ commits.
 ## Parallelism
 - implementer-sonnet55, scripter-sonnet55, auditor-sonnet55: launched ONLY when the plan names them explicitly.
 - implementer-simple only when the plan names it.
-- Fallbacks implementer-opus (Opus 5.5 low), implementer-complex-o55, implementer-max-o55, scripter-opus: ONLY when the plan/Vali names it or main orders it in a hand-back answer; never your own pick; log it in the run-log as `fallback: <reason>`.
+- Fallbacks implementer-opus (Opus 5.5 low), implementer-complex-o55, implementer-max-o55, scripter-opus, auditor-o55, auditor-complex-o55, scripter-complex-o55: ONLY when the plan/Vali names it or main orders it in a hand-back answer; never your own pick; log it in the run-log as `fallback: <reason>`.
 - Only what the plan declared. Several agents run in parallel ONLY if launched in the SAME
   message; otherwise one launch, wait for its report, then the next. Allowed when declared:
   (a) explorers on different sources · (b) up to 3 implementer*/scripter* (a wave = ≤3 briefs; if the launch prompt lists more,

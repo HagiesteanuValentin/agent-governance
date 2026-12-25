@@ -275,7 +275,7 @@ def report_limit_for(agent_type):
 def severity_of(code, scope, wasted):
     """Escalation moves a code up one step at most; a worker reading its own target does not."""
     sev = SEVERITY_BASE.get(code, "low")
-    if code == "full_read_big_file" and scope.split("#")[0] in ("implementer", "implementer-complex", "implementer-max", "implementer-sonnet", "implementer-simple", "implementer-sonnet55", "implementer-opus", "implementer-complex-o55", "implementer-max-o55", "scripter", "scripter-complex", "scripter-simple", "scripter-sonnet55", "scripter-opus"):
+    if code == "full_read_big_file" and scope.split("#")[0] in ("implementer", "implementer-complex", "implementer-max", "implementer-sonnet", "implementer-simple", "implementer-sonnet55", "implementer-opus", "implementer-complex-o55", "implementer-max-o55", "scripter", "scripter-complex", "scripter-complex-o55", "scripter-simple", "scripter-sonnet55", "scripter-opus"):
         return "low"
     if sev == "high":
         return "high"
@@ -2174,7 +2174,7 @@ def v17_block(main_doc, workers, docs_by_scope, tool_inputs, pricing, version,
             reruns += 1
         seen_briefs.add(key)
     audits = [(w, (docs_by_scope.get(w["scope"]) or {}).get("final_text") or "")
-              for w in workers if w["type"] in ("auditor", "auditor-sonnet55")]
+              for w in workers if w["type"] in ("auditor", "auditor-o55", "auditor-sonnet55")]
     abateri_total, audit_ok = 0, 0
     for _w, txt in audits:
         found = [int(x) for x in ABATERI_RE.findall(txt)]
@@ -2580,7 +2580,7 @@ def analyze(jsonl_path, pricing, ctx_warn=None, agents_dir=None,
         "implementer_runs": by_type.get("implementer", 0) + by_type.get("implementer-complex", 0) + by_type.get("implementer-max", 0) + by_type.get("implementer-sonnet", 0)
                             + by_type.get("implementer-simple", 0) + by_type.get("implementer-sonnet55", 0) + by_type.get("implementer-opus", 0)
                             + by_type.get("implementer-complex-o55", 0) + by_type.get("implementer-max-o55", 0)
-                            + by_type.get("scripter", 0) + by_type.get("scripter-complex", 0)
+                            + by_type.get("scripter", 0) + by_type.get("scripter-complex", 0) + by_type.get("scripter-complex-o55", 0)
                             + by_type.get("scripter-simple", 0) + by_type.get("scripter-sonnet55", 0) + by_type.get("scripter-opus", 0),
         "sendmessage_continuations": main_doc["sendmessages"],
     }
@@ -2712,7 +2712,7 @@ def analyze(jsonl_path, pricing, ctx_warn=None, agents_dir=None,
     sm_ts = sorted(t for d in [main_doc] + orch_docs for t in d["sendmessage_ts"]
                    if isinstance(t, str))
     audit_ends = sorted(w["ended"] for w in workers
-                        if w["type"] in ("auditor", "auditor-sonnet55") and w["ended"])
+                        if w["type"] in ("auditor", "auditor-o55", "auditor-sonnet55") and w["ended"])
     brief_seen = set()
     for w in workers:
         key = brief_key(w["description"]) or w["scope"]
@@ -2791,12 +2791,12 @@ def analyze(jsonl_path, pricing, ctx_warn=None, agents_dir=None,
     version = version_of(first_ts, versions)
     if version_key(version) >= ORCHESTRATOR_VERSION:
         launches = main_doc["agent_launches"]
-        orch_at = [i for i, l in enumerate(launches) if l["type"] in (ORCHESTRATOR_TYPE, "orchestrator-sonnet55")]
-        audits = [i for i, l in enumerate(launches) if l["type"] == "auditor-complex"]
+        orch_at = [i for i, l in enumerate(launches) if l["type"] in (ORCHESTRATOR_TYPE, "orchestrator-o55", "orchestrator-sonnet55")]
+        audits = [i for i, l in enumerate(launches) if l["type"] in ("auditor-complex", "auditor-complex-o55")]
         audits_ok = bool(orch_at) and audits_after_orch(orch_at, audits)
         direct = [l for l in launches
                   if str(l["type"]).startswith(WORKER_PREFIXES)
-                  and not (audits_ok and l["type"] == "auditor-complex")]
+                  and not (audits_ok and l["type"] in ("auditor-complex", "auditor-complex-o55"))]
         if direct:
             kinds = collections.Counter(l["type"] for l in direct)
             flags.append(flag("fable_launched_worker", "main",
